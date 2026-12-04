@@ -1083,16 +1083,16 @@ Map            (<span title="folium.folium.Map">Map</span>)
         <details class="quote">
           <summary>Source code in <code>forestspot/foliumcode.py</code></summary>
           <div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Map</span><span class="p">(</span><span class="n">folium</span><span class="o">.</span><span class="n">Map</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;A custom Map class that extends folium.Map.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""A custom Map class that extends folium.Map."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">zoom</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initializes the Map object.</span>
+<span class="w">        </span><span class="sd">"""Initializes the Map object.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            center (tuple, optional): The initial center of the map as (latitude, longitude). Defaults to (0, 0).</span>
 <span class="sd">            zoom (int, optional): The initial zoom level of the map. Defaults to 2.</span>
 <span class="sd">            **kwargs: Additional keyword arguments for the folium.Map class.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">location</span><span class="o">=</span><span class="n">center</span><span class="p">,</span> <span class="n">zoom_start</span><span class="o">=</span><span class="n">zoom</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">add_geojson</span><span class="p">(</span>
@@ -1102,21 +1102,21 @@ Map            (<span title="folium.folium.Map">Map</span>)
         <span class="n">hover_style</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Adds a GeoJSON layer to the map.</span>
+<span class="w">        </span><span class="sd">"""Adds a GeoJSON layer to the map.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            data (str or dict): The GeoJSON data. Can be a file path (str) or a dictionary.</span>
-<span class="sd">            zoom_to_layer (bool, optional): Whether to zoom to the layer&#39;s bounds. Defaults to True.</span>
-<span class="sd">            hover_style (dict, optional): Style to apply when hovering over features. Defaults to {&quot;color&quot;: &quot;yellow&quot;, &quot;fillOpacity&quot;: 0.2}.</span>
+<span class="sd">            zoom_to_layer (bool, optional): Whether to zoom to the layer's bounds. Defaults to True.</span>
+<span class="sd">            hover_style (dict, optional): Style to apply when hovering over features. Defaults to {"color": "yellow", "fillOpacity": 0.2}.</span>
 <span class="sd">            **kwargs: Additional keyword arguments for the folium.GeoJson layer.</span>
 
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: If the data type is invalid.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="kn">import</span><span class="w"> </span><span class="nn">geopandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpd</span>
 
         <span class="k">if</span> <span class="n">hover_style</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">hover_style</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;color&quot;</span><span class="p">:</span> <span class="s2">&quot;yellow&quot;</span><span class="p">,</span> <span class="s2">&quot;fillOpacity&quot;</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">}</span>
+            <span class="n">hover_style</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"yellow"</span><span class="p">,</span> <span class="s2">"fillOpacity"</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">}</span>
 
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
@@ -1128,12 +1128,12 @@ Map            (<span title="folium.folium.Map">Map</span>)
         <span class="n">geojson</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">add_shp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Adds a shapefile to the map.</span>
+<span class="w">        </span><span class="sd">"""Adds a shapefile to the map.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            data (str): The file path to the shapefile.</span>
 <span class="sd">            **kwargs: Additional keyword arguments for the GeoJSON layer.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="kn">import</span><span class="w"> </span><span class="nn">geopandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpd</span>
 
         <span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
@@ -1142,18 +1142,18 @@ Map            (<span title="folium.folium.Map">Map</span>)
         <span class="bp">self</span><span class="o">.</span><span class="n">add_geojson</span><span class="p">(</span><span class="n">geojson</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">add_gdf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gdf</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Adds a GeoDataFrame to the map.</span>
+<span class="w">        </span><span class="sd">"""Adds a GeoDataFrame to the map.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            gdf (geopandas.GeoDataFrame): The GeoDataFrame to add.</span>
 <span class="sd">            **kwargs: Additional keyword arguments for the GeoJSON layer.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">gdf</span> <span class="o">=</span> <span class="n">gdf</span><span class="o">.</span><span class="n">to_crs</span><span class="p">(</span><span class="n">epsg</span><span class="o">=</span><span class="mi">4326</span><span class="p">)</span>
         <span class="n">geojson</span> <span class="o">=</span> <span class="n">gdf</span><span class="o">.</span><span class="n">__geo_interface__</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">add_geojson</span><span class="p">(</span><span class="n">geojson</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">add_vector</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Adds vector data to the map.</span>
+<span class="w">        </span><span class="sd">"""Adds vector data to the map.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            data (str, geopandas.GeoDataFrame, or dict): The vector data. Can be a file path, GeoDataFrame, or GeoJSON dictionary.</span>
@@ -1161,7 +1161,7 @@ Map            (<span title="folium.folium.Map">Map</span>)
 
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: If the data type is invalid.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="kn">import</span><span class="w"> </span><span class="nn">geopandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpd</span>
 
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
@@ -1172,36 +1172,36 @@ Map            (<span title="folium.folium.Map">Map</span>)
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">add_geojson</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid data type&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid data type"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">add_layer_control</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Adds a layer control widget to the map.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Adds a layer control widget to the map."""</span>
         <span class="n">folium</span><span class="o">.</span><span class="n">LayerControl</span><span class="p">()</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">add_split_map</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="s2">&quot;openstreetmap&quot;</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="s2">&quot;cartodbpositron&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Add a split map to the folium map. Can handle TIF files.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_split_map</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="s2">"openstreetmap"</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="s2">"cartodbpositron"</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Add a split map to the folium map. Can handle TIF files.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            left (str, optional): basemap for left side. Defaults to &quot;openstreetmap&quot;.</span>
-<span class="sd">            right (str, optional): basemap for right side. Defaults to &quot;cartodbpositron&quot;.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            left (str, optional): basemap for left side. Defaults to "openstreetmap".</span>
+<span class="sd">            right (str, optional): basemap for right side. Defaults to "cartodbpositron".</span>
+<span class="sd">        """</span>
 
         <span class="kn">from</span><span class="w"> </span><span class="nn">localtileserver</span><span class="w"> </span><span class="kn">import</span> <span class="n">TileClient</span><span class="p">,</span> <span class="n">get_folium_tile_layer</span>
 
         <span class="c1"># map_types = {</span>
-        <span class="c1">#     &quot;ROADMAP&quot;: &quot;m&quot;,</span>
-        <span class="c1">#     &quot;SATELLITE&quot;: &quot;s&quot;,</span>
-        <span class="c1">#     &quot;HYBRID&quot;: &quot;y&quot;,</span>
-        <span class="c1">#     &quot;TERRAIN&quot;: &quot;p&quot;,</span>
+        <span class="c1">#     "ROADMAP": "m",</span>
+        <span class="c1">#     "SATELLITE": "s",</span>
+        <span class="c1">#     "HYBRID": "y",</span>
+        <span class="c1">#     "TERRAIN": "p",</span>
         <span class="c1"># }</span>
 
         <span class="c1"># map_type = map_types[map_type.upper()]</span>
 
         <span class="c1"># url = (</span>
-        <span class="c1">#     f&quot;https://mt1.google.com/vt/lyrs={map_type.lower()}&amp;x={{x}}&amp;y={{y}}&amp;z={{z}}&quot;</span>
+        <span class="c1">#     f"https://mt1.google.com/vt/lyrs={map_type.lower()}&amp;x={{x}}&amp;y={{y}}&amp;z={{z}}"</span>
         <span class="c1"># )</span>
         <span class="k">def</span><span class="w"> </span><span class="nf">_create_layer</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-            <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">source</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">endswith</span><span class="p">((</span><span class="s2">&quot;.tif&quot;</span><span class="p">,</span> <span class="s2">&quot;.tiff&quot;</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">source</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">endswith</span><span class="p">((</span><span class="s2">".tif"</span><span class="p">,</span> <span class="s2">".tiff"</span><span class="p">)):</span>
                 <span class="c1"># Create a TileClient for the raster file</span>
                 <span class="n">tile_client</span> <span class="o">=</span> <span class="n">TileClient</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
                 <span class="c1"># Generate a Folium tile layer from the TileClient</span>
@@ -1222,37 +1222,37 @@ Map            (<span title="folium.folium.Map">Map</span>)
         <span class="n">sbs</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">change_basemap</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Changes the basemap of the map.</span>
+<span class="w">        </span><span class="sd">"""Changes the basemap of the map.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            **kwargs: Additional keyword arguments for the folium.TileLayer class.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">ipywidgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">jslink</span><span class="p">,</span> <span class="n">Dropdown</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">ipyleaflet</span><span class="w"> </span><span class="kn">import</span> <span class="n">WidgetControl</span>
 
         <span class="c1"># Step 4: Create the dropdown</span>
         <span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;OpenStreetMap&quot;</span><span class="p">:</span> <span class="s2">&quot;openstreetmap&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;CartoDB Positron&quot;</span><span class="p">:</span> <span class="s2">&quot;cartodbpositron&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;Stamen Terrain&quot;</span><span class="p">:</span> <span class="s2">&quot;stamenterrain&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;Stamen Toner&quot;</span><span class="p">:</span> <span class="s2">&quot;stamentoner&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;Stamen Watercolor&quot;</span><span class="p">:</span> <span class="s2">&quot;stamenwatercolor&quot;</span><span class="p">,</span>
+            <span class="s2">"OpenStreetMap"</span><span class="p">:</span> <span class="s2">"openstreetmap"</span><span class="p">,</span>
+            <span class="s2">"CartoDB Positron"</span><span class="p">:</span> <span class="s2">"cartodbpositron"</span><span class="p">,</span>
+            <span class="s2">"Stamen Terrain"</span><span class="p">:</span> <span class="s2">"stamenterrain"</span><span class="p">,</span>
+            <span class="s2">"Stamen Toner"</span><span class="p">:</span> <span class="s2">"stamentoner"</span><span class="p">,</span>
+            <span class="s2">"Stamen Watercolor"</span><span class="p">:</span> <span class="s2">"stamenwatercolor"</span><span class="p">,</span>
         <span class="p">}</span>
         <span class="n">dropdown</span> <span class="o">=</span> <span class="n">Dropdown</span><span class="p">(</span>
             <span class="n">options</span><span class="o">=</span><span class="n">data_dict</span><span class="p">,</span>  <span class="c1"># keys shown, values returned</span>
-            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Dataset:&quot;</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">"Dataset:"</span><span class="p">,</span>
             <span class="n">disabled</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="p">)</span>
 
         <span class="n">basemap_layer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-        <span class="n">jslink</span><span class="p">((</span><span class="n">dropdown</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">),</span> <span class="p">(</span><span class="n">basemap_layer</span><span class="p">,</span> <span class="s2">&quot;basemap&quot;</span><span class="p">))</span>
-        <span class="n">dropdown</span> <span class="o">=</span> <span class="n">WidgetControl</span><span class="p">(</span><span class="n">widget</span><span class="o">=</span><span class="n">dropdown</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="s2">&quot;topright&quot;</span><span class="p">)</span>
+        <span class="n">jslink</span><span class="p">((</span><span class="n">dropdown</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="p">(</span><span class="n">basemap_layer</span><span class="p">,</span> <span class="s2">"basemap"</span><span class="p">))</span>
+        <span class="n">dropdown</span> <span class="o">=</span> <span class="n">WidgetControl</span><span class="p">(</span><span class="n">widget</span><span class="o">=</span><span class="n">dropdown</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="s2">"topright"</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">dropdown</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">on_dropdown_change</span><span class="p">(</span><span class="n">change</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">change</span><span class="p">[</span><span class="s2">&quot;new&quot;</span><span class="p">]:</span>
-            <span class="n">m</span><span class="o">.</span><span class="n">add_basemap</span><span class="p">(</span><span class="n">change</span><span class="p">[</span><span class="s2">&quot;new&quot;</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">change</span><span class="p">[</span><span class="s2">"new"</span><span class="p">]:</span>
+            <span class="n">m</span><span class="o">.</span><span class="n">add_basemap</span><span class="p">(</span><span class="n">change</span><span class="p">[</span><span class="s2">"new"</span><span class="p">])</span>
 </code></pre></div>
         </details>
 
@@ -1319,13 +1319,13 @@ Map            (<span title="folium.folium.Map">Map</span>)
         <details class="quote">
           <summary>Source code in <code>forestspot/foliumcode.py</code></summary>
           <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">zoom</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Initializes the Map object.</span>
+<span class="w">    </span><span class="sd">"""Initializes the Map object.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        center (tuple, optional): The initial center of the map as (latitude, longitude). Defaults to (0, 0).</span>
 <span class="sd">        zoom (int, optional): The initial zoom level of the map. Defaults to 2.</span>
 <span class="sd">        **kwargs: Additional keyword arguments for the folium.Map class.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">location</span><span class="o">=</span><span class="n">center</span><span class="p">,</span> <span class="n">zoom_start</span><span class="o">=</span><span class="n">zoom</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 </code></pre></div>
         </details>
@@ -1377,12 +1377,12 @@ Map            (<span title="folium.folium.Map">Map</span>)
         <details class="quote">
           <summary>Source code in <code>forestspot/foliumcode.py</code></summary>
           <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_gdf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gdf</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Adds a GeoDataFrame to the map.</span>
+<span class="w">    </span><span class="sd">"""Adds a GeoDataFrame to the map.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        gdf (geopandas.GeoDataFrame): The GeoDataFrame to add.</span>
 <span class="sd">        **kwargs: Additional keyword arguments for the GeoJSON layer.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">gdf</span> <span class="o">=</span> <span class="n">gdf</span><span class="o">.</span><span class="n">to_crs</span><span class="p">(</span><span class="n">epsg</span><span class="o">=</span><span class="mi">4326</span><span class="p">)</span>
     <span class="n">geojson</span> <span class="o">=</span> <span class="n">gdf</span><span class="o">.</span><span class="n">__geo_interface__</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">add_geojson</span><span class="p">(</span><span class="n">geojson</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
@@ -1469,21 +1469,21 @@ Map            (<span title="folium.folium.Map">Map</span>)
     <span class="n">hover_style</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Adds a GeoJSON layer to the map.</span>
+<span class="w">    </span><span class="sd">"""Adds a GeoJSON layer to the map.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        data (str or dict): The GeoJSON data. Can be a file path (str) or a dictionary.</span>
-<span class="sd">        zoom_to_layer (bool, optional): Whether to zoom to the layer&#39;s bounds. Defaults to True.</span>
-<span class="sd">        hover_style (dict, optional): Style to apply when hovering over features. Defaults to {&quot;color&quot;: &quot;yellow&quot;, &quot;fillOpacity&quot;: 0.2}.</span>
+<span class="sd">        zoom_to_layer (bool, optional): Whether to zoom to the layer's bounds. Defaults to True.</span>
+<span class="sd">        hover_style (dict, optional): Style to apply when hovering over features. Defaults to {"color": "yellow", "fillOpacity": 0.2}.</span>
 <span class="sd">        **kwargs: Additional keyword arguments for the folium.GeoJson layer.</span>
 
 <span class="sd">    Raises:</span>
 <span class="sd">        ValueError: If the data type is invalid.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">geopandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpd</span>
 
     <span class="k">if</span> <span class="n">hover_style</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">hover_style</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;color&quot;</span><span class="p">:</span> <span class="s2">&quot;yellow&quot;</span><span class="p">,</span> <span class="s2">&quot;fillOpacity&quot;</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">}</span>
+        <span class="n">hover_style</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"yellow"</span><span class="p">,</span> <span class="s2">"fillOpacity"</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">}</span>
 
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
         <span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
@@ -1518,7 +1518,7 @@ Map            (<span title="folium.folium.Map">Map</span>)
         <details class="quote">
           <summary>Source code in <code>forestspot/foliumcode.py</code></summary>
           <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_layer_control</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Adds a layer control widget to the map.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Adds a layer control widget to the map."""</span>
     <span class="n">folium</span><span class="o">.</span><span class="n">LayerControl</span><span class="p">()</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 </code></pre></div>
         </details>
@@ -1570,12 +1570,12 @@ Map            (<span title="folium.folium.Map">Map</span>)
         <details class="quote">
           <summary>Source code in <code>forestspot/foliumcode.py</code></summary>
           <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_shp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Adds a shapefile to the map.</span>
+<span class="w">    </span><span class="sd">"""Adds a shapefile to the map.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        data (str): The file path to the shapefile.</span>
 <span class="sd">        **kwargs: Additional keyword arguments for the GeoJSON layer.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">geopandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpd</span>
 
     <span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
@@ -1595,7 +1595,7 @@ Map            (<span title="folium.folium.Map">Map</span>)
 
 
 <h3 id="forestspot.foliumcode.Map.add_split_map" class="doc doc-heading">
-<code class="highlight language-python"><span class="n">add_split_map</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="s1">&#39;openstreetmap&#39;</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="s1">&#39;cartodbpositron&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></code>
+<code class="highlight language-python"><span class="n">add_split_map</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="s1">'openstreetmap'</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="s1">'cartodbpositron'</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></code>
 
 
 <a href="#forestspot.foliumcode.Map.add_split_map" class="headerlink" title="Permanent link">&para;</a></h3>
@@ -1631,30 +1631,30 @@ Map            (<span title="folium.folium.Map">Map</span>)
 </table>
         <details class="quote">
           <summary>Source code in <code>forestspot/foliumcode.py</code></summary>
-          <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_split_map</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="s2">&quot;openstreetmap&quot;</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="s2">&quot;cartodbpositron&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Add a split map to the folium map. Can handle TIF files.</span>
+          <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_split_map</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="s2">"openstreetmap"</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="s2">"cartodbpositron"</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Add a split map to the folium map. Can handle TIF files.</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        left (str, optional): basemap for left side. Defaults to &quot;openstreetmap&quot;.</span>
-<span class="sd">        right (str, optional): basemap for right side. Defaults to &quot;cartodbpositron&quot;.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        left (str, optional): basemap for left side. Defaults to "openstreetmap".</span>
+<span class="sd">        right (str, optional): basemap for right side. Defaults to "cartodbpositron".</span>
+<span class="sd">    """</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">localtileserver</span><span class="w"> </span><span class="kn">import</span> <span class="n">TileClient</span><span class="p">,</span> <span class="n">get_folium_tile_layer</span>
 
     <span class="c1"># map_types = {</span>
-    <span class="c1">#     &quot;ROADMAP&quot;: &quot;m&quot;,</span>
-    <span class="c1">#     &quot;SATELLITE&quot;: &quot;s&quot;,</span>
-    <span class="c1">#     &quot;HYBRID&quot;: &quot;y&quot;,</span>
-    <span class="c1">#     &quot;TERRAIN&quot;: &quot;p&quot;,</span>
+    <span class="c1">#     "ROADMAP": "m",</span>
+    <span class="c1">#     "SATELLITE": "s",</span>
+    <span class="c1">#     "HYBRID": "y",</span>
+    <span class="c1">#     "TERRAIN": "p",</span>
     <span class="c1"># }</span>
 
     <span class="c1"># map_type = map_types[map_type.upper()]</span>
 
     <span class="c1"># url = (</span>
-    <span class="c1">#     f&quot;https://mt1.google.com/vt/lyrs={map_type.lower()}&amp;x={{x}}&amp;y={{y}}&amp;z={{z}}&quot;</span>
+    <span class="c1">#     f"https://mt1.google.com/vt/lyrs={map_type.lower()}&amp;x={{x}}&amp;y={{y}}&amp;z={{z}}"</span>
     <span class="c1"># )</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_create_layer</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-        <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">source</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">endswith</span><span class="p">((</span><span class="s2">&quot;.tif&quot;</span><span class="p">,</span> <span class="s2">&quot;.tiff&quot;</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">source</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">endswith</span><span class="p">((</span><span class="s2">".tif"</span><span class="p">,</span> <span class="s2">".tiff"</span><span class="p">)):</span>
             <span class="c1"># Create a TileClient for the raster file</span>
             <span class="n">tile_client</span> <span class="o">=</span> <span class="n">TileClient</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
             <span class="c1"># Generate a Folium tile layer from the TileClient</span>
@@ -1738,7 +1738,7 @@ Map            (<span title="folium.folium.Map">Map</span>)
         <details class="quote">
           <summary>Source code in <code>forestspot/foliumcode.py</code></summary>
           <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_vector</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Adds vector data to the map.</span>
+<span class="w">    </span><span class="sd">"""Adds vector data to the map.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        data (str, geopandas.GeoDataFrame, or dict): The vector data. Can be a file path, GeoDataFrame, or GeoJSON dictionary.</span>
@@ -1746,7 +1746,7 @@ Map            (<span title="folium.folium.Map">Map</span>)
 
 <span class="sd">    Raises:</span>
 <span class="sd">        ValueError: If the data type is invalid.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">geopandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpd</span>
 
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
@@ -1757,7 +1757,7 @@ Map            (<span title="folium.folium.Map">Map</span>)
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">add_geojson</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid data type&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid data type"</span><span class="p">)</span>
 </code></pre></div>
         </details>
     </div>
@@ -1802,31 +1802,31 @@ Map            (<span title="folium.folium.Map">Map</span>)
         <details class="quote">
           <summary>Source code in <code>forestspot/foliumcode.py</code></summary>
           <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">change_basemap</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Changes the basemap of the map.</span>
+<span class="w">    </span><span class="sd">"""Changes the basemap of the map.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        **kwargs: Additional keyword arguments for the folium.TileLayer class.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">ipywidgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">jslink</span><span class="p">,</span> <span class="n">Dropdown</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">ipyleaflet</span><span class="w"> </span><span class="kn">import</span> <span class="n">WidgetControl</span>
 
     <span class="c1"># Step 4: Create the dropdown</span>
     <span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;OpenStreetMap&quot;</span><span class="p">:</span> <span class="s2">&quot;openstreetmap&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;CartoDB Positron&quot;</span><span class="p">:</span> <span class="s2">&quot;cartodbpositron&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;Stamen Terrain&quot;</span><span class="p">:</span> <span class="s2">&quot;stamenterrain&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;Stamen Toner&quot;</span><span class="p">:</span> <span class="s2">&quot;stamentoner&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;Stamen Watercolor&quot;</span><span class="p">:</span> <span class="s2">&quot;stamenwatercolor&quot;</span><span class="p">,</span>
+        <span class="s2">"OpenStreetMap"</span><span class="p">:</span> <span class="s2">"openstreetmap"</span><span class="p">,</span>
+        <span class="s2">"CartoDB Positron"</span><span class="p">:</span> <span class="s2">"cartodbpositron"</span><span class="p">,</span>
+        <span class="s2">"Stamen Terrain"</span><span class="p">:</span> <span class="s2">"stamenterrain"</span><span class="p">,</span>
+        <span class="s2">"Stamen Toner"</span><span class="p">:</span> <span class="s2">"stamentoner"</span><span class="p">,</span>
+        <span class="s2">"Stamen Watercolor"</span><span class="p">:</span> <span class="s2">"stamenwatercolor"</span><span class="p">,</span>
     <span class="p">}</span>
     <span class="n">dropdown</span> <span class="o">=</span> <span class="n">Dropdown</span><span class="p">(</span>
         <span class="n">options</span><span class="o">=</span><span class="n">data_dict</span><span class="p">,</span>  <span class="c1"># keys shown, values returned</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Dataset:&quot;</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Dataset:"</span><span class="p">,</span>
         <span class="n">disabled</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="n">basemap_layer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-    <span class="n">jslink</span><span class="p">((</span><span class="n">dropdown</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">),</span> <span class="p">(</span><span class="n">basemap_layer</span><span class="p">,</span> <span class="s2">&quot;basemap&quot;</span><span class="p">))</span>
-    <span class="n">dropdown</span> <span class="o">=</span> <span class="n">WidgetControl</span><span class="p">(</span><span class="n">widget</span><span class="o">=</span><span class="n">dropdown</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="s2">&quot;topright&quot;</span><span class="p">)</span>
+    <span class="n">jslink</span><span class="p">((</span><span class="n">dropdown</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="p">(</span><span class="n">basemap_layer</span><span class="p">,</span> <span class="s2">"basemap"</span><span class="p">))</span>
+    <span class="n">dropdown</span> <span class="o">=</span> <span class="n">WidgetControl</span><span class="p">(</span><span class="n">widget</span><span class="o">=</span><span class="n">dropdown</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="s2">"topright"</span><span class="p">)</span>
 
     <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">dropdown</span><span class="p">)</span>
 </code></pre></div>

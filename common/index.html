@@ -999,8 +999,8 @@
         <details class="quote">
           <summary>Source code in <code>forestspot/common.py</code></summary>
           <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">hello_world</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Prints &quot;Hello World!&quot; to the console.&quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hello World!&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Prints "Hello World!" to the console."""</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Hello World!"</span><span class="p">)</span>
 </code></pre></div>
         </details>
     </div>
@@ -1078,7 +1078,7 @@ so pyproj receives a valid 5-digit EPSG code.</p>
         <details class="quote">
           <summary>Source code in <code>forestspot/common.py</code></summary>
           <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_utm_crs</span><span class="p">(</span><span class="n">point</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the EPSG code of the UTM zone that contains the given point.</span>
+<span class="w">    </span><span class="sd">"""Return the EPSG code of the UTM zone that contains the given point.</span>
 
 <span class="sd">    Hemisphere-aware (326xx north, 327xx south) and zero-pads zones 1-9</span>
 <span class="sd">    so pyproj receives a valid 5-digit EPSG code.</span>
@@ -1087,23 +1087,23 @@ so pyproj receives a valid 5-digit EPSG code.</p>
 <span class="sd">        point: A shapely Point in EPSG:4326 (lon=x, lat=y).</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        str: EPSG code like ``&quot;EPSG:32610&quot;`` or ``&quot;EPSG:32705&quot;``.</span>
+<span class="sd">        str: EPSG code like ``"EPSG:32610"`` or ``"EPSG:32705"``.</span>
 
 <span class="sd">    Raises:</span>
 <span class="sd">        ValueError: If the point is outside the standard UTM latitude band</span>
 <span class="sd">            (|lat| &gt; 84); UPS would be required there.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">lon</span><span class="p">,</span> <span class="n">lat</span> <span class="o">=</span> <span class="n">point</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">y</span>
     <span class="k">if</span> <span class="n">lat</span> <span class="o">&gt;</span> <span class="mi">84</span> <span class="ow">or</span> <span class="n">lat</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">80</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Point at lat=</span><span class="si">{</span><span class="n">lat</span><span class="si">}</span><span class="s2"> is outside the standard UTM band (-80, 84); &quot;</span>
-            <span class="s2">&quot;use UPS for polar regions.&quot;</span>
+            <span class="sa">f</span><span class="s2">"Point at lat=</span><span class="si">{</span><span class="n">lat</span><span class="si">}</span><span class="s2"> is outside the standard UTM band (-80, 84); "</span>
+            <span class="s2">"use UPS for polar regions."</span>
         <span class="p">)</span>
     <span class="n">zone</span> <span class="o">=</span> <span class="nb">int</span><span class="p">((</span><span class="n">lon</span> <span class="o">+</span> <span class="mi">180</span><span class="p">)</span> <span class="o">//</span> <span class="mi">6</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
     <span class="c1"># Antimeridian edge case: lon == 180 yields zone 61; clamp to 60.</span>
     <span class="n">zone</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">zone</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
     <span class="n">hemisphere_prefix</span> <span class="o">=</span> <span class="mi">326</span> <span class="k">if</span> <span class="n">lat</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">327</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;EPSG:</span><span class="si">{</span><span class="n">hemisphere_prefix</span><span class="si">}{</span><span class="n">zone</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"EPSG:</span><span class="si">{</span><span class="n">hemisphere_prefix</span><span class="si">}{</span><span class="n">zone</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">"</span>
 </code></pre></div>
         </details>
     </div>

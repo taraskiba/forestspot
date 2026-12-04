@@ -1143,30 +1143,30 @@ PointExtraction        </code>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="c1"># File Upload</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">file_upload</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">FileUpload</span><span class="p">(</span>
-            <span class="n">accept</span><span class="o">=</span><span class="s2">&quot;.csv, .txt&quot;</span><span class="p">,</span>  <span class="c1"># Accepted file extension e.g. &#39;.txt&#39;, &#39;.pdf&#39;, &#39;image/*&#39;, &#39;image/*,.pdf&#39;</span>
+            <span class="n">accept</span><span class="o">=</span><span class="s2">".csv, .txt"</span><span class="p">,</span>  <span class="c1"># Accepted file extension e.g. '.txt', '.pdf', 'image/*', 'image/*,.pdf'</span>
             <span class="n">multiple</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>  <span class="c1"># True to accept multiple files upload else False</span>
         <span class="p">)</span>
         <span class="c1"># Dropdown</span>
-        <span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://raw.githubusercontent.com/opengeos/geospatial-data-catalogs/master/gee_catalog.json&quot;</span>
+        <span class="n">url</span> <span class="o">=</span> <span class="s2">"https://raw.githubusercontent.com/opengeos/geospatial-data-catalogs/master/gee_catalog.json"</span>
         <span class="n">data</span> <span class="o">=</span> <span class="n">PointExtraction</span><span class="o">.</span><span class="n">fetch_geojson</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
-        <span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="p">[</span><span class="s2">&quot;title&quot;</span><span class="p">]:</span> <span class="n">item</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">data</span> <span class="k">if</span> <span class="s2">&quot;title&quot;</span> <span class="ow">in</span> <span class="n">item</span><span class="p">}</span>
+        <span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]:</span> <span class="n">item</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">data</span> <span class="k">if</span> <span class="s2">"title"</span> <span class="ow">in</span> <span class="n">item</span><span class="p">}</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">dropdown</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">Dropdown</span><span class="p">(</span>
             <span class="n">options</span><span class="o">=</span><span class="n">data_dict</span><span class="p">,</span>  <span class="c1"># keys shown, values returned</span>
-            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Dataset:&quot;</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">"Dataset:"</span><span class="p">,</span>
             <span class="n">disabled</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">start_date</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">DatePicker</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;Start Date&quot;</span><span class="p">,</span> <span class="n">disabled</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">end_date</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">DatePicker</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;End Date&quot;</span><span class="p">,</span> <span class="n">disabled</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">start_date</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">DatePicker</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"Start Date"</span><span class="p">,</span> <span class="n">disabled</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">end_date</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">DatePicker</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"End Date"</span><span class="p">,</span> <span class="n">disabled</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">run_button</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span>
-            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Run Query&quot;</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">"Run Query"</span><span class="p">,</span>
             <span class="n">disabled</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-            <span class="n">button_style</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span>  <span class="c1"># &#39;success&#39;, &#39;info&#39;, &#39;warning&#39;, &#39;danger&#39; or &#39;&#39;</span>
-            <span class="n">tooltip</span><span class="o">=</span><span class="s2">&quot;Click me&quot;</span><span class="p">,</span>
-            <span class="n">icon</span><span class="o">=</span><span class="s2">&quot;rotate right&quot;</span><span class="p">,</span>  <span class="c1"># (FontAwesome names without the `fa-` prefix)</span>
+            <span class="n">button_style</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>  <span class="c1"># 'success', 'info', 'warning', 'danger' or ''</span>
+            <span class="n">tooltip</span><span class="o">=</span><span class="s2">"Click me"</span><span class="p">,</span>
+            <span class="n">icon</span><span class="o">=</span><span class="s2">"rotate right"</span><span class="p">,</span>  <span class="c1"># (FontAwesome names without the `fa-` prefix)</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">output</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">Output</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">run_button</span><span class="o">.</span><span class="n">on_click</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">on_button_clicked</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">dropdown</span><span class="o">.</span><span class="n">observe</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">on_dropdown_change</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="s2">&quot;value&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dropdown</span><span class="o">.</span><span class="n">observe</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">on_dropdown_change</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="s2">"value"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">hbox</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">HBox</span><span class="p">(</span>
             <span class="p">[</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">file_upload</span><span class="p">,</span>
@@ -1179,42 +1179,42 @@ PointExtraction        </code>
         <span class="bp">self</span><span class="o">.</span><span class="n">vbox</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">VBox</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">hbox</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="p">])</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">on_dropdown_change</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">change</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">change</span><span class="p">[</span><span class="s2">&quot;new&quot;</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">change</span><span class="p">[</span><span class="s2">"new"</span><span class="p">]:</span>
             <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">clear_output</span><span class="p">()</span>
-                <span class="n">catalog</span> <span class="o">=</span> <span class="s2">&quot;https://raw.githubusercontent.com/opengeos/geospatial-data-catalogs/master/gee_catalog.json&quot;</span>
+                <span class="n">catalog</span> <span class="o">=</span> <span class="s2">"https://raw.githubusercontent.com/opengeos/geospatial-data-catalogs/master/gee_catalog.json"</span>
                 <span class="n">data</span> <span class="o">=</span> <span class="n">PointExtraction</span><span class="o">.</span><span class="n">fetch_geojson</span><span class="p">(</span><span class="n">catalog</span><span class="p">)</span>
-                <span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]:</span> <span class="n">item</span><span class="p">[</span><span class="s2">&quot;url&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">data</span> <span class="k">if</span> <span class="s2">&quot;id&quot;</span> <span class="ow">in</span> <span class="n">item</span><span class="p">}</span>
-                <span class="n">change_value</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">change</span><span class="p">[</span><span class="s2">&quot;new&quot;</span><span class="p">])</span>
+                <span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]:</span> <span class="n">item</span><span class="p">[</span><span class="s2">"url"</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">data</span> <span class="k">if</span> <span class="s2">"id"</span> <span class="ow">in</span> <span class="n">item</span><span class="p">}</span>
+                <span class="n">change_value</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">change</span><span class="p">[</span><span class="s2">"new"</span><span class="p">])</span>
                 <span class="n">url</span> <span class="o">=</span> <span class="n">data_dict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">change_value</span><span class="p">)</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Selected dataset: </span><span class="si">{</span><span class="n">change</span><span class="p">[</span><span class="s1">&#39;new&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;URL: </span><span class="si">{</span><span class="n">url</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Selected dataset: </span><span class="si">{</span><span class="n">change</span><span class="p">[</span><span class="s1">'new'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"URL: </span><span class="si">{</span><span class="n">url</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">on_button_clicked</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">clear_output</span><span class="p">()</span>
             <span class="nb">print</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;You entered: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">dropdown</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">. CSV file will be saved to Downloads folder under this name.&quot;</span>
+                <span class="sa">f</span><span class="s2">"You entered: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">dropdown</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">. CSV file will be saved to Downloads folder under this name."</span>
             <span class="p">)</span>
             <span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
 
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_upload</span><span class="o">.</span><span class="n">value</span><span class="p">:</span>
                 <span class="c1"># For the first file (if multiple=False)</span>
                 <span class="n">file_info</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_upload</span><span class="o">.</span><span class="n">value</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-                <span class="n">content_bytes</span> <span class="o">=</span> <span class="n">file_info</span><span class="p">[</span><span class="s2">&quot;content&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">tobytes</span><span class="p">()</span>  <span class="c1"># file content as bytes</span>
+                <span class="n">content_bytes</span> <span class="o">=</span> <span class="n">file_info</span><span class="p">[</span><span class="s2">"content"</span><span class="p">]</span><span class="o">.</span><span class="n">tobytes</span><span class="p">()</span>  <span class="c1"># file content as bytes</span>
                 <span class="n">points</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">(</span><span class="n">content_bytes</span><span class="p">))</span>
-                <span class="n">lat_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;lat&quot;</span><span class="p">,</span> <span class="s2">&quot;latitude&quot;</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">,</span> <span class="s2">&quot;LAT&quot;</span><span class="p">,</span> <span class="s2">&quot;Latitude&quot;</span><span class="p">,</span> <span class="s2">&quot;Lat&quot;</span><span class="p">,</span> <span class="s2">&quot;Y&quot;</span><span class="p">]</span>
+                <span class="n">lat_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"lat"</span><span class="p">,</span> <span class="s2">"latitude"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"LAT"</span><span class="p">,</span> <span class="s2">"Latitude"</span><span class="p">,</span> <span class="s2">"Lat"</span><span class="p">,</span> <span class="s2">"Y"</span><span class="p">]</span>
                 <span class="n">lon_cols</span> <span class="o">=</span> <span class="p">[</span>
-                    <span class="s2">&quot;lon&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;long&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;longitude&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;x&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;LON&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;Longitude&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;Long&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;X&quot;</span><span class="p">,</span>
+                    <span class="s2">"lon"</span><span class="p">,</span>
+                    <span class="s2">"long"</span><span class="p">,</span>
+                    <span class="s2">"longitude"</span><span class="p">,</span>
+                    <span class="s2">"x"</span><span class="p">,</span>
+                    <span class="s2">"LON"</span><span class="p">,</span>
+                    <span class="s2">"Longitude"</span><span class="p">,</span>
+                    <span class="s2">"Long"</span><span class="p">,</span>
+                    <span class="s2">"X"</span><span class="p">,</span>
                 <span class="p">]</span>
-                <span class="n">id_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">,</span> <span class="s2">&quot;ID&quot;</span><span class="p">,</span> <span class="s2">&quot;plot_ID&quot;</span><span class="p">,</span> <span class="s2">&quot;plot_id&quot;</span><span class="p">,</span> <span class="s2">&quot;plotID&quot;</span><span class="p">,</span> <span class="s2">&quot;plotId&quot;</span><span class="p">]</span>
+                <span class="n">id_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"ID"</span><span class="p">,</span> <span class="s2">"plot_ID"</span><span class="p">,</span> <span class="s2">"plot_id"</span><span class="p">,</span> <span class="s2">"plotID"</span><span class="p">,</span> <span class="s2">"plotId"</span><span class="p">]</span>
 
                 <span class="k">def</span><span class="w"> </span><span class="nf">find_column</span><span class="p">(</span><span class="n">possible_names</span><span class="p">,</span> <span class="n">columns</span><span class="p">):</span>
                     <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">possible_names</span><span class="p">:</span>
@@ -1225,16 +1225,16 @@ PointExtraction        </code>
                     <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">possible_names</span><span class="p">:</span>
                         <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">lower_columns</span><span class="p">:</span>
                             <span class="k">return</span> <span class="n">lower_columns</span><span class="p">[</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;No matching column found for </span><span class="si">{</span><span class="n">possible_names</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No matching column found for </span><span class="si">{</span><span class="n">possible_names</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
                 <span class="n">lat_col</span> <span class="o">=</span> <span class="n">find_column</span><span class="p">(</span><span class="n">lat_cols</span><span class="p">,</span> <span class="n">points</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
                 <span class="n">lon_col</span> <span class="o">=</span> <span class="n">find_column</span><span class="p">(</span><span class="n">lon_cols</span><span class="p">,</span> <span class="n">points</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
                 <span class="n">id_col</span> <span class="o">=</span> <span class="n">find_column</span><span class="p">(</span><span class="n">id_cols</span><span class="p">,</span> <span class="n">points</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
                 <span class="n">points</span> <span class="o">=</span> <span class="n">points</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
-                    <span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="n">lat_col</span><span class="p">:</span> <span class="s2">&quot;LAT&quot;</span><span class="p">,</span> <span class="n">lon_col</span><span class="p">:</span> <span class="s2">&quot;LON&quot;</span><span class="p">,</span> <span class="n">id_col</span><span class="p">:</span> <span class="s2">&quot;plot_ID&quot;</span><span class="p">}</span>
+                    <span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="n">lat_col</span><span class="p">:</span> <span class="s2">"LAT"</span><span class="p">,</span> <span class="n">lon_col</span><span class="p">:</span> <span class="s2">"LON"</span><span class="p">,</span> <span class="n">id_col</span><span class="p">:</span> <span class="s2">"plot_ID"</span><span class="p">}</span>
                 <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Please upload a CSV file.&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"Please upload a CSV file."</span><span class="p">)</span>
             <span class="n">geedata</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dropdown</span><span class="o">.</span><span class="n">value</span>
             <span class="n">start_date</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">start_date</span><span class="o">.</span><span class="n">value</span>
             <span class="n">end_date</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">end_date</span><span class="o">.</span><span class="n">value</span>
@@ -1243,7 +1243,7 @@ PointExtraction        </code>
             <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get_coordinate_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">geedata</span><span class="p">,</span> <span class="n">start_date</span><span class="p">,</span> <span class="n">end_date</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Pull data from provided coordinates from GEE.</span>
 
 <span class="sd">        Args:</span>
@@ -1251,7 +1251,7 @@ PointExtraction        </code>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            data (str): CSV file contained GEE data.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># Load data with safety checks</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
@@ -1259,14 +1259,14 @@ PointExtraction        </code>
             <span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">(</span>
                 <span class="n">coordinates</span><span class="p">,</span>
                 <span class="n">geometry</span><span class="o">=</span><span class="n">gpd</span><span class="o">.</span><span class="n">points_from_xy</span><span class="p">(</span><span class="n">coordinates</span><span class="o">.</span><span class="n">LON</span><span class="p">,</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">LAT</span><span class="p">),</span>
-                <span class="n">crs</span><span class="o">=</span><span class="s2">&quot;EPSG:4326&quot;</span><span class="p">,</span>  <span class="c1"># Directly set CRS during creation</span>
+                <span class="n">crs</span><span class="o">=</span><span class="s2">"EPSG:4326"</span><span class="p">,</span>  <span class="c1"># Directly set CRS during creation</span>
             <span class="p">)</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
             <span class="n">coordinates</span> <span class="o">=</span> <span class="n">data</span>
             <span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">(</span>
                 <span class="n">coordinates</span><span class="p">,</span>
                 <span class="n">geometry</span><span class="o">=</span><span class="n">gpd</span><span class="o">.</span><span class="n">points_from_xy</span><span class="p">(</span><span class="n">coordinates</span><span class="o">.</span><span class="n">LON</span><span class="p">,</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">LAT</span><span class="p">),</span>
-                <span class="n">crs</span><span class="o">=</span><span class="s2">&quot;EPSG:4326&quot;</span><span class="p">,</span>  <span class="c1"># Directly set CRS during creation</span>
+                <span class="n">crs</span><span class="o">=</span><span class="s2">"EPSG:4326"</span><span class="p">,</span>  <span class="c1"># Directly set CRS during creation</span>
             <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">gdf</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">to_crs</span><span class="p">(</span><span class="n">epsg</span><span class="o">=</span><span class="mi">4326</span><span class="p">)</span>  <span class="c1"># Ensure WGS84</span>
@@ -1274,10 +1274,10 @@ PointExtraction        </code>
         <span class="n">fc</span> <span class="o">=</span> <span class="n">gm</span><span class="o">.</span><span class="n">geojson_to_ee</span><span class="p">(</span><span class="n">geojson</span><span class="p">)</span>
         <span class="c1"># Load the GEE dataset as an image</span>
         <span class="n">geeimage</span> <span class="o">=</span> <span class="n">PointExtraction</span><span class="o">.</span><span class="n">load_gee_as_image</span><span class="p">(</span><span class="n">geedata</span><span class="p">,</span> <span class="n">start_date</span><span class="p">,</span> <span class="n">end_date</span><span class="p">)</span>
-        <span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">geedata</span><span class="si">}</span><span class="s2">&quot;</span>
-        <span class="n">file_name</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">,</span> <span class="s2">&quot;_&quot;</span><span class="p">)</span>
-        <span class="n">out_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="s2">&quot;~&quot;</span><span class="p">),</span> <span class="s2">&quot;Downloads&quot;</span><span class="p">)</span>
-        <span class="n">output_file</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">file_name</span><span class="si">}</span><span class="s2">.csv&quot;</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">geedata</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">file_name</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"/"</span><span class="p">,</span> <span class="s2">"_"</span><span class="p">)</span>
+        <span class="n">out_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="s2">"~"</span><span class="p">),</span> <span class="s2">"Downloads"</span><span class="p">)</span>
+        <span class="n">output_file</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">file_name</span><span class="si">}</span><span class="s2">.csv"</span>
         <span class="n">out_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">out_dir</span><span class="p">,</span> <span class="n">output_file</span><span class="p">)</span>
         <span class="c1"># Retrieve data from the image using sampleRegions</span>
         <span class="n">sampled_data</span> <span class="o">=</span> <span class="n">gm</span><span class="o">.</span><span class="n">extract_values_to_points</span><span class="p">(</span><span class="n">fc</span><span class="p">,</span> <span class="n">geeimage</span><span class="p">,</span> <span class="n">out_path</span><span class="p">)</span>
@@ -1290,15 +1290,15 @@ PointExtraction        </code>
             <span class="n">geojson_data</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>  <span class="c1"># Parse the JSON response</span>
             <span class="k">return</span> <span class="n">geojson_data</span>
         <span class="k">except</span> <span class="n">requests</span><span class="o">.</span><span class="n">exceptions</span><span class="o">.</span><span class="n">HTTPError</span> <span class="k">as</span> <span class="n">http_err</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;HTTP error occurred: </span><span class="si">{</span><span class="n">http_err</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"HTTP error occurred: </span><span class="si">{</span><span class="n">http_err</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">except</span> <span class="n">requests</span><span class="o">.</span><span class="n">exceptions</span><span class="o">.</span><span class="n">ConnectionError</span> <span class="k">as</span> <span class="n">conn_err</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error connecting to the server: </span><span class="si">{</span><span class="n">conn_err</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error connecting to the server: </span><span class="si">{</span><span class="n">conn_err</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;An error occurred: </span><span class="si">{</span><span class="n">err</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"An error occurred: </span><span class="si">{</span><span class="n">err</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">None</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">create_dropdown</span><span class="p">():</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Creates an ipywidgets dropdown menu from a GeoJSON catalog.</span>
 
 <span class="sd">        Args:</span>
@@ -1306,50 +1306,50 @@ PointExtraction        </code>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            ipywidgets.Dropdown: A dropdown widget with the names from the catalog.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://raw.githubusercontent.com/opengeos/geospatial-data-catalogs/master/gee_catalog.json&quot;</span>
+        <span class="n">url</span> <span class="o">=</span> <span class="s2">"https://raw.githubusercontent.com/opengeos/geospatial-data-catalogs/master/gee_catalog.json"</span>
         <span class="n">data</span> <span class="o">=</span> <span class="n">PointExtraction</span><span class="o">.</span><span class="n">fetch_geojson</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
-        <span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="p">[</span><span class="s2">&quot;title&quot;</span><span class="p">]:</span> <span class="n">item</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">data</span> <span class="k">if</span> <span class="s2">&quot;title&quot;</span> <span class="ow">in</span> <span class="n">item</span><span class="p">}</span>
+        <span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]:</span> <span class="n">item</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">data</span> <span class="k">if</span> <span class="s2">"title"</span> <span class="ow">in</span> <span class="n">item</span><span class="p">}</span>
         <span class="n">dropdown</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">Dropdown</span><span class="p">(</span>
             <span class="n">options</span><span class="o">=</span><span class="n">data_dict</span><span class="p">,</span>  <span class="c1"># keys shown, values returned</span>
-            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Dataset:&quot;</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">"Dataset:"</span><span class="p">,</span>
             <span class="n">disabled</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">dropdown</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">add_date_picker</span><span class="p">():</span>
-        <span class="n">date_picker</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">DatePicker</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;Pick a Date&quot;</span><span class="p">,</span> <span class="n">disabled</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">date_picker</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">DatePicker</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"Pick a Date"</span><span class="p">,</span> <span class="n">disabled</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">date_picker</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">load_gee_as_image</span><span class="p">(</span><span class="n">dataset_id</span><span class="p">,</span> <span class="n">start_date</span><span class="p">,</span> <span class="n">end_date</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Loads any GEE dataset (Image, ImageCollection, FeatureCollection) as an ee.Image.</span>
 <span class="sd">        Optionally filters by start and end date if applicable.</span>
 
 <span class="sd">        Parameters:</span>
 <span class="sd">            dataset_id (str): The Earth Engine dataset ID.</span>
-<span class="sd">            start_date (str): Optional start date in &#39;YYYY-MM-DD&#39; format.</span>
-<span class="sd">            end_date (str): Optional end date in &#39;YYYY-MM-DD&#39; format.</span>
+<span class="sd">            start_date (str): Optional start date in 'YYYY-MM-DD' format.</span>
+<span class="sd">            end_date (str): Optional end date in 'YYYY-MM-DD' format.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            ee.Image: The resulting image.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://raw.githubusercontent.com/opengeos/geospatial-data-catalogs/master/gee_catalog.json&quot;</span>
+<span class="sd">        """</span>
+        <span class="n">url</span> <span class="o">=</span> <span class="s2">"https://raw.githubusercontent.com/opengeos/geospatial-data-catalogs/master/gee_catalog.json"</span>
         <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
         <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>  <span class="c1"># Raises an exception for HTTP errors</span>
         <span class="n">geojson_data</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
-        <span class="n">data_type</span> <span class="o">=</span> <span class="p">[</span><span class="n">item</span><span class="p">[</span><span class="s2">&quot;type&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">geojson_data</span> <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">dataset_id</span><span class="p">]</span>
-        <span class="n">data_str</span> <span class="o">=</span> <span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">data_type</span><span class="p">)</span>
+        <span class="n">data_type</span> <span class="o">=</span> <span class="p">[</span><span class="n">item</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">geojson_data</span> <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">==</span> <span class="n">dataset_id</span><span class="p">]</span>
+        <span class="n">data_str</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">data_type</span><span class="p">)</span>
         <span class="n">start_date</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">start_date</span><span class="p">)</span>
         <span class="n">end_date</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">end_date</span><span class="p">)</span>
         <span class="c1"># Try loading as Image</span>
-        <span class="k">if</span> <span class="n">data_str</span> <span class="o">==</span> <span class="s2">&quot;image&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">data_str</span> <span class="o">==</span> <span class="s2">"image"</span><span class="p">:</span>
             <span class="n">img</span> <span class="o">=</span> <span class="n">ee</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">dataset_id</span><span class="p">)</span>
-            <span class="c1"># If .getInfo() doesn&#39;t throw, it&#39;s an Image</span>
+            <span class="c1"># If .getInfo() doesn't throw, it's an Image</span>
             <span class="n">img</span><span class="o">.</span><span class="n">getInfo</span><span class="p">()</span>
             <span class="k">return</span> <span class="n">img</span>
-        <span class="k">elif</span> <span class="n">data_str</span> <span class="o">==</span> <span class="s2">&quot;image_collection&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">data_str</span> <span class="o">==</span> <span class="s2">"image_collection"</span><span class="p">:</span>
             <span class="n">col</span> <span class="o">=</span> <span class="n">ee</span><span class="o">.</span><span class="n">ImageCollection</span><span class="p">(</span><span class="n">dataset_id</span><span class="p">)</span>
             <span class="c1"># If date filters are provided, apply them</span>
             <span class="k">if</span> <span class="n">start_date</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">end_date</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1368,8 +1368,8 @@ PointExtraction        </code>
             <span class="c1"># img = fc_temp.reduceToImage(properties=[], reducer=ee.Reducer.median())</span>
             <span class="c1"># img.getInfo()</span>
             <span class="c1"># return img</span>
-            <span class="c1"># or print(f&quot;Dataset must be either an Image or Image Collection&quot;)</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Dataset ID is not a valid Image or ImageCollection.&quot;</span><span class="p">)</span>
+            <span class="c1"># or print(f"Dataset must be either an Image or Image Collection")</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Dataset ID is not a valid Image or ImageCollection."</span><span class="p">)</span>
 </code></pre></div>
         </details>
 
@@ -1438,7 +1438,7 @@ PointExtraction        </code>
         <details class="quote">
           <summary>Source code in <code>forestspot/point_extraction.py</code></summary>
           <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_dropdown</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Creates an ipywidgets dropdown menu from a GeoJSON catalog.</span>
 
 <span class="sd">    Args:</span>
@@ -1446,14 +1446,14 @@ PointExtraction        </code>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        ipywidgets.Dropdown: A dropdown widget with the names from the catalog.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://raw.githubusercontent.com/opengeos/geospatial-data-catalogs/master/gee_catalog.json&quot;</span>
+    <span class="n">url</span> <span class="o">=</span> <span class="s2">"https://raw.githubusercontent.com/opengeos/geospatial-data-catalogs/master/gee_catalog.json"</span>
     <span class="n">data</span> <span class="o">=</span> <span class="n">PointExtraction</span><span class="o">.</span><span class="n">fetch_geojson</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
-    <span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="p">[</span><span class="s2">&quot;title&quot;</span><span class="p">]:</span> <span class="n">item</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">data</span> <span class="k">if</span> <span class="s2">&quot;title&quot;</span> <span class="ow">in</span> <span class="n">item</span><span class="p">}</span>
+    <span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]:</span> <span class="n">item</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">data</span> <span class="k">if</span> <span class="s2">"title"</span> <span class="ow">in</span> <span class="n">item</span><span class="p">}</span>
     <span class="n">dropdown</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">Dropdown</span><span class="p">(</span>
         <span class="n">options</span><span class="o">=</span><span class="n">data_dict</span><span class="p">,</span>  <span class="c1"># keys shown, values returned</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Dataset:&quot;</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Dataset:"</span><span class="p">,</span>
         <span class="n">disabled</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="k">return</span> <span class="n">dropdown</span>
@@ -1517,7 +1517,7 @@ PointExtraction        </code>
         <details class="quote">
           <summary>Source code in <code>forestspot/point_extraction.py</code></summary>
           <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_coordinate_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">geedata</span><span class="p">,</span> <span class="n">start_date</span><span class="p">,</span> <span class="n">end_date</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Pull data from provided coordinates from GEE.</span>
 
 <span class="sd">    Args:</span>
@@ -1525,7 +1525,7 @@ PointExtraction        </code>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        data (str): CSV file contained GEE data.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># Load data with safety checks</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
@@ -1533,14 +1533,14 @@ PointExtraction        </code>
         <span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">(</span>
             <span class="n">coordinates</span><span class="p">,</span>
             <span class="n">geometry</span><span class="o">=</span><span class="n">gpd</span><span class="o">.</span><span class="n">points_from_xy</span><span class="p">(</span><span class="n">coordinates</span><span class="o">.</span><span class="n">LON</span><span class="p">,</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">LAT</span><span class="p">),</span>
-            <span class="n">crs</span><span class="o">=</span><span class="s2">&quot;EPSG:4326&quot;</span><span class="p">,</span>  <span class="c1"># Directly set CRS during creation</span>
+            <span class="n">crs</span><span class="o">=</span><span class="s2">"EPSG:4326"</span><span class="p">,</span>  <span class="c1"># Directly set CRS during creation</span>
         <span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
         <span class="n">coordinates</span> <span class="o">=</span> <span class="n">data</span>
         <span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">(</span>
             <span class="n">coordinates</span><span class="p">,</span>
             <span class="n">geometry</span><span class="o">=</span><span class="n">gpd</span><span class="o">.</span><span class="n">points_from_xy</span><span class="p">(</span><span class="n">coordinates</span><span class="o">.</span><span class="n">LON</span><span class="p">,</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">LAT</span><span class="p">),</span>
-            <span class="n">crs</span><span class="o">=</span><span class="s2">&quot;EPSG:4326&quot;</span><span class="p">,</span>  <span class="c1"># Directly set CRS during creation</span>
+            <span class="n">crs</span><span class="o">=</span><span class="s2">"EPSG:4326"</span><span class="p">,</span>  <span class="c1"># Directly set CRS during creation</span>
         <span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">gdf</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">to_crs</span><span class="p">(</span><span class="n">epsg</span><span class="o">=</span><span class="mi">4326</span><span class="p">)</span>  <span class="c1"># Ensure WGS84</span>
@@ -1548,10 +1548,10 @@ PointExtraction        </code>
     <span class="n">fc</span> <span class="o">=</span> <span class="n">gm</span><span class="o">.</span><span class="n">geojson_to_ee</span><span class="p">(</span><span class="n">geojson</span><span class="p">)</span>
     <span class="c1"># Load the GEE dataset as an image</span>
     <span class="n">geeimage</span> <span class="o">=</span> <span class="n">PointExtraction</span><span class="o">.</span><span class="n">load_gee_as_image</span><span class="p">(</span><span class="n">geedata</span><span class="p">,</span> <span class="n">start_date</span><span class="p">,</span> <span class="n">end_date</span><span class="p">)</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">geedata</span><span class="si">}</span><span class="s2">&quot;</span>
-    <span class="n">file_name</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">,</span> <span class="s2">&quot;_&quot;</span><span class="p">)</span>
-    <span class="n">out_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="s2">&quot;~&quot;</span><span class="p">),</span> <span class="s2">&quot;Downloads&quot;</span><span class="p">)</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">file_name</span><span class="si">}</span><span class="s2">.csv&quot;</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">geedata</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">file_name</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"/"</span><span class="p">,</span> <span class="s2">"_"</span><span class="p">)</span>
+    <span class="n">out_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="s2">"~"</span><span class="p">),</span> <span class="s2">"Downloads"</span><span class="p">)</span>
+    <span class="n">output_file</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">file_name</span><span class="si">}</span><span class="s2">.csv"</span>
     <span class="n">out_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">out_dir</span><span class="p">,</span> <span class="n">output_file</span><span class="p">)</span>
     <span class="c1"># Retrieve data from the image using sampleRegions</span>
     <span class="n">sampled_data</span> <span class="o">=</span> <span class="n">gm</span><span class="o">.</span><span class="n">extract_values_to_points</span><span class="p">(</span><span class="n">fc</span><span class="p">,</span> <span class="n">geeimage</span><span class="p">,</span> <span class="n">out_path</span><span class="p">)</span>
@@ -1628,33 +1628,33 @@ Optionally filters by start and end date if applicable.</p>
         <details class="quote">
           <summary>Source code in <code>forestspot/point_extraction.py</code></summary>
           <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load_gee_as_image</span><span class="p">(</span><span class="n">dataset_id</span><span class="p">,</span> <span class="n">start_date</span><span class="p">,</span> <span class="n">end_date</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Loads any GEE dataset (Image, ImageCollection, FeatureCollection) as an ee.Image.</span>
 <span class="sd">    Optionally filters by start and end date if applicable.</span>
 
 <span class="sd">    Parameters:</span>
 <span class="sd">        dataset_id (str): The Earth Engine dataset ID.</span>
-<span class="sd">        start_date (str): Optional start date in &#39;YYYY-MM-DD&#39; format.</span>
-<span class="sd">        end_date (str): Optional end date in &#39;YYYY-MM-DD&#39; format.</span>
+<span class="sd">        start_date (str): Optional start date in 'YYYY-MM-DD' format.</span>
+<span class="sd">        end_date (str): Optional end date in 'YYYY-MM-DD' format.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        ee.Image: The resulting image.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://raw.githubusercontent.com/opengeos/geospatial-data-catalogs/master/gee_catalog.json&quot;</span>
+<span class="sd">    """</span>
+    <span class="n">url</span> <span class="o">=</span> <span class="s2">"https://raw.githubusercontent.com/opengeos/geospatial-data-catalogs/master/gee_catalog.json"</span>
     <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
     <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>  <span class="c1"># Raises an exception for HTTP errors</span>
     <span class="n">geojson_data</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
-    <span class="n">data_type</span> <span class="o">=</span> <span class="p">[</span><span class="n">item</span><span class="p">[</span><span class="s2">&quot;type&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">geojson_data</span> <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">dataset_id</span><span class="p">]</span>
-    <span class="n">data_str</span> <span class="o">=</span> <span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">data_type</span><span class="p">)</span>
+    <span class="n">data_type</span> <span class="o">=</span> <span class="p">[</span><span class="n">item</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">geojson_data</span> <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">==</span> <span class="n">dataset_id</span><span class="p">]</span>
+    <span class="n">data_str</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">data_type</span><span class="p">)</span>
     <span class="n">start_date</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">start_date</span><span class="p">)</span>
     <span class="n">end_date</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">end_date</span><span class="p">)</span>
     <span class="c1"># Try loading as Image</span>
-    <span class="k">if</span> <span class="n">data_str</span> <span class="o">==</span> <span class="s2">&quot;image&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">data_str</span> <span class="o">==</span> <span class="s2">"image"</span><span class="p">:</span>
         <span class="n">img</span> <span class="o">=</span> <span class="n">ee</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">dataset_id</span><span class="p">)</span>
-        <span class="c1"># If .getInfo() doesn&#39;t throw, it&#39;s an Image</span>
+        <span class="c1"># If .getInfo() doesn't throw, it's an Image</span>
         <span class="n">img</span><span class="o">.</span><span class="n">getInfo</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">img</span>
-    <span class="k">elif</span> <span class="n">data_str</span> <span class="o">==</span> <span class="s2">&quot;image_collection&quot;</span><span class="p">:</span>
+    <span class="k">elif</span> <span class="n">data_str</span> <span class="o">==</span> <span class="s2">"image_collection"</span><span class="p">:</span>
         <span class="n">col</span> <span class="o">=</span> <span class="n">ee</span><span class="o">.</span><span class="n">ImageCollection</span><span class="p">(</span><span class="n">dataset_id</span><span class="p">)</span>
         <span class="c1"># If date filters are provided, apply them</span>
         <span class="k">if</span> <span class="n">start_date</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">end_date</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1673,8 +1673,8 @@ Optionally filters by start and end date if applicable.</p>
         <span class="c1"># img = fc_temp.reduceToImage(properties=[], reducer=ee.Reducer.median())</span>
         <span class="c1"># img.getInfo()</span>
         <span class="c1"># return img</span>
-        <span class="c1"># or print(f&quot;Dataset must be either an Image or Image Collection&quot;)</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Dataset ID is not a valid Image or ImageCollection.&quot;</span><span class="p">)</span>
+        <span class="c1"># or print(f"Dataset must be either an Image or Image Collection")</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Dataset ID is not a valid Image or ImageCollection."</span><span class="p">)</span>
 </code></pre></div>
         </details>
     </div>

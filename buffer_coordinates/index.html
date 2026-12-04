@@ -1207,44 +1207,44 @@ BufferCoordinates        </code>
           <summary>Source code in <code>forestspot/buffer_coordinates.py</code></summary>
           <div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">BufferCoordinates</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initializes the buffer_coordinates class and sets up the GUI components.</span>
 <span class="sd">        Part 1 of buffered coordinates approach which creates circles around points.</span>
 <span class="sd">        (Part 2 is in buffer_method.py)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># File Upload</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">file_upload</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">FileUpload</span><span class="p">(</span>
-            <span class="n">accept</span><span class="o">=</span><span class="s2">&quot;.csv, .txt&quot;</span><span class="p">,</span>  <span class="c1"># Accepted file extension e.g. &#39;.txt&#39;, &#39;.pdf&#39;, &#39;image/*&#39;, &#39;image/*,.pdf&#39;</span>
+            <span class="n">accept</span><span class="o">=</span><span class="s2">".csv, .txt"</span><span class="p">,</span>  <span class="c1"># Accepted file extension e.g. '.txt', '.pdf', 'image/*', 'image/*,.pdf'</span>
             <span class="n">multiple</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>  <span class="c1"># True to accept multiple files upload else False</span>
         <span class="p">)</span>
 
         <span class="c1"># Dropdown</span>
-        <span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://raw.githubusercontent.com/opengeos/geospatial-data-catalogs/master/gee_catalog.json&quot;</span>
+        <span class="n">url</span> <span class="o">=</span> <span class="s2">"https://raw.githubusercontent.com/opengeos/geospatial-data-catalogs/master/gee_catalog.json"</span>
         <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fetch_geojson</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
-        <span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="p">[</span><span class="s2">&quot;title&quot;</span><span class="p">]:</span> <span class="n">item</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">data</span> <span class="k">if</span> <span class="s2">&quot;title&quot;</span> <span class="ow">in</span> <span class="n">item</span><span class="p">}</span>
+        <span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]:</span> <span class="n">item</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">data</span> <span class="k">if</span> <span class="s2">"title"</span> <span class="ow">in</span> <span class="n">item</span><span class="p">}</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">dropdown</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">Dropdown</span><span class="p">(</span>
             <span class="n">options</span><span class="o">=</span><span class="n">data_dict</span><span class="p">,</span>  <span class="c1"># keys shown, values returned</span>
-            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Dataset:&quot;</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">"Dataset:"</span><span class="p">,</span>
             <span class="n">disabled</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">dropdown</span><span class="o">.</span><span class="n">observe</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">on_dropdown_change</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="s2">&quot;value&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dropdown</span><span class="o">.</span><span class="n">observe</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">on_dropdown_change</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="s2">"value"</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">buffer_radius</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">FloatText</span><span class="p">(</span>
             <span class="n">value</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
-            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Buffer radius (ft):&quot;</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">"Buffer radius (ft):"</span><span class="p">,</span>
             <span class="n">disabled</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-            <span class="n">display</span><span class="o">=</span><span class="s2">&quot;flex&quot;</span><span class="p">,</span>
-            <span class="n">flex_flow</span><span class="o">=</span><span class="s2">&quot;column&quot;</span><span class="p">,</span>
-            <span class="n">align_items</span><span class="o">=</span><span class="s2">&quot;stretch&quot;</span><span class="p">,</span>
-            <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;description_width&quot;</span><span class="p">:</span> <span class="s2">&quot;initial&quot;</span><span class="p">},</span>
+            <span class="n">display</span><span class="o">=</span><span class="s2">"flex"</span><span class="p">,</span>
+            <span class="n">flex_flow</span><span class="o">=</span><span class="s2">"column"</span><span class="p">,</span>
+            <span class="n">align_items</span><span class="o">=</span><span class="s2">"stretch"</span><span class="p">,</span>
+            <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"description_width"</span><span class="p">:</span> <span class="s2">"initial"</span><span class="p">},</span>
         <span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">run_button</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span>
-            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Run Query&quot;</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">"Run Query"</span><span class="p">,</span>
             <span class="n">disabled</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-            <span class="n">button_style</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span>  <span class="c1"># &#39;success&#39;, &#39;info&#39;, &#39;warning&#39;, &#39;danger&#39; or &#39;&#39;</span>
-            <span class="n">tooltip</span><span class="o">=</span><span class="s2">&quot;Click me&quot;</span><span class="p">,</span>
-            <span class="n">icon</span><span class="o">=</span><span class="s2">&quot;rotate right&quot;</span><span class="p">,</span>  <span class="c1"># (FontAwesome names without the `fa-` prefix)</span>
+            <span class="n">button_style</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>  <span class="c1"># 'success', 'info', 'warning', 'danger' or ''</span>
+            <span class="n">tooltip</span><span class="o">=</span><span class="s2">"Click me"</span><span class="p">,</span>
+            <span class="n">icon</span><span class="o">=</span><span class="s2">"rotate right"</span><span class="p">,</span>  <span class="c1"># (FontAwesome names without the `fa-` prefix)</span>
         <span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">output</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">Output</span><span class="p">()</span>
@@ -1258,12 +1258,12 @@ BufferCoordinates        </code>
         <span class="bp">self</span><span class="o">.</span><span class="n">vbox</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">VBox</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">hbox</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="p">])</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">on_button_clicked</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Callback function to handle button click events.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Callback function to handle button click events."""</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">clear_output</span><span class="p">()</span>
             <span class="nb">print</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;CSV file will be saved to Downloads folder under this name:</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">buffer_radius</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">ft.csv&quot;</span>
+                <span class="sa">f</span><span class="s2">"CSV file will be saved to Downloads folder under this name:</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">buffer_radius</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">ft.csv"</span>
             <span class="p">)</span>
 
             <span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
@@ -1271,20 +1271,20 @@ BufferCoordinates        </code>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_upload</span><span class="o">.</span><span class="n">value</span><span class="p">:</span>
                 <span class="c1"># For the first file (if multiple=False)</span>
                 <span class="n">file_info</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_upload</span><span class="o">.</span><span class="n">value</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-                <span class="n">content_bytes</span> <span class="o">=</span> <span class="n">file_info</span><span class="p">[</span><span class="s2">&quot;content&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">tobytes</span><span class="p">()</span>  <span class="c1"># file content as bytes</span>
+                <span class="n">content_bytes</span> <span class="o">=</span> <span class="n">file_info</span><span class="p">[</span><span class="s2">"content"</span><span class="p">]</span><span class="o">.</span><span class="n">tobytes</span><span class="p">()</span>  <span class="c1"># file content as bytes</span>
                 <span class="n">points</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">(</span><span class="n">content_bytes</span><span class="p">))</span>
-                <span class="n">lat_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;lat&quot;</span><span class="p">,</span> <span class="s2">&quot;latitude&quot;</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">,</span> <span class="s2">&quot;LAT&quot;</span><span class="p">,</span> <span class="s2">&quot;Latitude&quot;</span><span class="p">,</span> <span class="s2">&quot;Lat&quot;</span><span class="p">,</span> <span class="s2">&quot;Y&quot;</span><span class="p">]</span>
+                <span class="n">lat_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"lat"</span><span class="p">,</span> <span class="s2">"latitude"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"LAT"</span><span class="p">,</span> <span class="s2">"Latitude"</span><span class="p">,</span> <span class="s2">"Lat"</span><span class="p">,</span> <span class="s2">"Y"</span><span class="p">]</span>
                 <span class="n">lon_cols</span> <span class="o">=</span> <span class="p">[</span>
-                    <span class="s2">&quot;lon&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;long&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;longitude&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;x&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;LON&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;Longitude&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;Long&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;X&quot;</span><span class="p">,</span>
+                    <span class="s2">"lon"</span><span class="p">,</span>
+                    <span class="s2">"long"</span><span class="p">,</span>
+                    <span class="s2">"longitude"</span><span class="p">,</span>
+                    <span class="s2">"x"</span><span class="p">,</span>
+                    <span class="s2">"LON"</span><span class="p">,</span>
+                    <span class="s2">"Longitude"</span><span class="p">,</span>
+                    <span class="s2">"Long"</span><span class="p">,</span>
+                    <span class="s2">"X"</span><span class="p">,</span>
                 <span class="p">]</span>
-                <span class="n">id_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">,</span> <span class="s2">&quot;ID&quot;</span><span class="p">,</span> <span class="s2">&quot;plot_ID&quot;</span><span class="p">,</span> <span class="s2">&quot;plot_id&quot;</span><span class="p">,</span> <span class="s2">&quot;plotID&quot;</span><span class="p">,</span> <span class="s2">&quot;plotId&quot;</span><span class="p">]</span>
+                <span class="n">id_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"ID"</span><span class="p">,</span> <span class="s2">"plot_ID"</span><span class="p">,</span> <span class="s2">"plot_id"</span><span class="p">,</span> <span class="s2">"plotID"</span><span class="p">,</span> <span class="s2">"plotId"</span><span class="p">]</span>
 
                 <span class="k">def</span><span class="w"> </span><span class="nf">find_column</span><span class="p">(</span><span class="n">possible_names</span><span class="p">,</span> <span class="n">columns</span><span class="p">):</span>
                     <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">possible_names</span><span class="p">:</span>
@@ -1295,51 +1295,51 @@ BufferCoordinates        </code>
                     <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">possible_names</span><span class="p">:</span>
                         <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">lower_columns</span><span class="p">:</span>
                             <span class="k">return</span> <span class="n">lower_columns</span><span class="p">[</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;No matching column found for </span><span class="si">{</span><span class="n">possible_names</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No matching column found for </span><span class="si">{</span><span class="n">possible_names</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
                 <span class="n">lat_col</span> <span class="o">=</span> <span class="n">find_column</span><span class="p">(</span><span class="n">lat_cols</span><span class="p">,</span> <span class="n">points</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
                 <span class="n">lon_col</span> <span class="o">=</span> <span class="n">find_column</span><span class="p">(</span><span class="n">lon_cols</span><span class="p">,</span> <span class="n">points</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
                 <span class="n">id_col</span> <span class="o">=</span> <span class="n">find_column</span><span class="p">(</span><span class="n">id_cols</span><span class="p">,</span> <span class="n">points</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
                 <span class="n">points</span> <span class="o">=</span> <span class="n">points</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
-                    <span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="n">lat_col</span><span class="p">:</span> <span class="s2">&quot;LAT&quot;</span><span class="p">,</span> <span class="n">lon_col</span><span class="p">:</span> <span class="s2">&quot;LON&quot;</span><span class="p">,</span> <span class="n">id_col</span><span class="p">:</span> <span class="s2">&quot;plot_ID&quot;</span><span class="p">}</span>
+                    <span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="n">lat_col</span><span class="p">:</span> <span class="s2">"LAT"</span><span class="p">,</span> <span class="n">lon_col</span><span class="p">:</span> <span class="s2">"LON"</span><span class="p">,</span> <span class="n">id_col</span><span class="p">:</span> <span class="s2">"plot_ID"</span><span class="p">}</span>
                 <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Please upload a CSV file.&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"Please upload a CSV file."</span><span class="p">)</span>
 
             <span class="n">radius_ft</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">buffer_radius</span><span class="o">.</span><span class="n">value</span>
 
-            <span class="n">out_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="s2">&quot;~&quot;</span><span class="p">),</span> <span class="s2">&quot;Downloads&quot;</span><span class="p">)</span>
-            <span class="n">output_file</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">radius_ft</span><span class="si">}</span><span class="s2">ft.csv&quot;</span>
+            <span class="n">out_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="s2">"~"</span><span class="p">),</span> <span class="s2">"Downloads"</span><span class="p">)</span>
+            <span class="n">output_file</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">radius_ft</span><span class="si">}</span><span class="s2">ft.csv"</span>
             <span class="n">out_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">out_dir</span><span class="p">,</span> <span class="n">output_file</span><span class="p">)</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">obfuscate_points</span><span class="p">(</span>
                 <span class="n">data</span><span class="o">=</span><span class="n">points</span><span class="p">,</span>
                 <span class="n">radius_feet</span><span class="o">=</span><span class="n">radius_ft</span><span class="p">,</span>
-                <span class="n">plot_id_col</span><span class="o">=</span><span class="s2">&quot;plot_ID&quot;</span><span class="p">,</span>
+                <span class="n">plot_id_col</span><span class="o">=</span><span class="s2">"plot_ID"</span><span class="p">,</span>
                 <span class="n">output_file</span><span class="o">=</span><span class="n">out_path</span><span class="p">,</span>
             <span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Buffered coordinates saved to </span><span class="si">{</span><span class="n">out_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Buffered coordinates saved to </span><span class="si">{</span><span class="n">out_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">on_dropdown_change</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">change</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Callback function to handle dropdown value changes.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">change</span><span class="p">[</span><span class="s2">&quot;new&quot;</span><span class="p">]:</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">change</span><span class="p">[</span><span class="s2">"new"</span><span class="p">]:</span>
             <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">clear_output</span><span class="p">()</span>
-                <span class="n">catalog</span> <span class="o">=</span> <span class="s2">&quot;https://raw.githubusercontent.com/opengeos/geospatial-data-catalogs/master/gee_catalog.json&quot;</span>
+                <span class="n">catalog</span> <span class="o">=</span> <span class="s2">"https://raw.githubusercontent.com/opengeos/geospatial-data-catalogs/master/gee_catalog.json"</span>
                 <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fetch_geojson</span><span class="p">(</span><span class="n">catalog</span><span class="p">)</span>
-                <span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]:</span> <span class="n">item</span><span class="p">[</span><span class="s2">&quot;url&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">data</span> <span class="k">if</span> <span class="s2">&quot;id&quot;</span> <span class="ow">in</span> <span class="n">item</span><span class="p">}</span>
-                <span class="n">change_value</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">change</span><span class="p">[</span><span class="s2">&quot;new&quot;</span><span class="p">])</span>
+                <span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]:</span> <span class="n">item</span><span class="p">[</span><span class="s2">"url"</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">data</span> <span class="k">if</span> <span class="s2">"id"</span> <span class="ow">in</span> <span class="n">item</span><span class="p">}</span>
+                <span class="n">change_value</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">change</span><span class="p">[</span><span class="s2">"new"</span><span class="p">])</span>
                 <span class="n">url</span> <span class="o">=</span> <span class="n">data_dict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">change_value</span><span class="p">)</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Selected dataset: </span><span class="si">{</span><span class="n">change</span><span class="p">[</span><span class="s1">&#39;new&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;URL: </span><span class="si">{</span><span class="n">url</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Selected dataset: </span><span class="si">{</span><span class="n">change</span><span class="p">[</span><span class="s1">'new'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"URL: </span><span class="si">{</span><span class="n">url</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">create_obfuscated_point</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">point</span><span class="p">,</span> <span class="n">radius_feet</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="s2">&quot;EPSG:4326&quot;</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_obfuscated_point</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">point</span><span class="p">,</span> <span class="n">radius_feet</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="s2">"EPSG:4326"</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Create a circle polygon (as a shapely geometry) with the given radius in feet,</span>
 <span class="sd">        where the provided point is randomly located inside the circle (not at the center).</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Convert radius from feet to meters</span>
         <span class="n">radius_m</span> <span class="o">=</span> <span class="n">radius_feet</span> <span class="o">*</span> <span class="mf">0.3048</span>
 
@@ -1349,7 +1349,7 @@ BufferCoordinates        </code>
         <span class="n">transformer_to_latlon</span> <span class="o">=</span> <span class="n">Transformer</span><span class="o">.</span><span class="n">from_crs</span><span class="p">(</span><span class="n">utm_crs</span><span class="p">,</span> <span class="n">crs</span><span class="p">,</span> <span class="n">always_xy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">transformer_to_utm</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">point</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
 
-        <span class="c1"># Randomize the point&#39;s location within the circle</span>
+        <span class="c1"># Randomize the point's location within the circle</span>
         <span class="n">angle</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
         <span class="n">distance</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span> <span class="o">*</span> <span class="n">radius_m</span>
@@ -1369,7 +1369,7 @@ BufferCoordinates        </code>
         <span class="k">return</span> <span class="n">center_latlon</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">obfuscate_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">radius_feet</span><span class="p">,</span> <span class="n">plot_id_col</span><span class="p">,</span> <span class="n">output_file</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Obfuscate points within a radius and save as csv.</span>
 
 <span class="sd">        Args:</span>
@@ -1377,20 +1377,20 @@ BufferCoordinates        </code>
 <span class="sd">            radius_feet (float): Radius of the circle in feet.</span>
 <span class="sd">            plot_id_col (str): Column name for plot IDs.</span>
 <span class="sd">            output_file (str): Path to save the output GeoJSON file.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="n">coordinates</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
             <span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">(</span>
                 <span class="n">coordinates</span><span class="p">,</span>
                 <span class="n">geometry</span><span class="o">=</span><span class="n">gpd</span><span class="o">.</span><span class="n">points_from_xy</span><span class="p">(</span><span class="n">coordinates</span><span class="o">.</span><span class="n">LON</span><span class="p">,</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">LAT</span><span class="p">),</span>
-                <span class="n">crs</span><span class="o">=</span><span class="s2">&quot;EPSG:4326&quot;</span><span class="p">,</span>  <span class="c1"># Directly set CRS during creation</span>
+                <span class="n">crs</span><span class="o">=</span><span class="s2">"EPSG:4326"</span><span class="p">,</span>  <span class="c1"># Directly set CRS during creation</span>
             <span class="p">)</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
             <span class="n">coordinates</span> <span class="o">=</span> <span class="n">data</span>
             <span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">(</span>
                 <span class="n">coordinates</span><span class="p">,</span>
                 <span class="n">geometry</span><span class="o">=</span><span class="n">gpd</span><span class="o">.</span><span class="n">points_from_xy</span><span class="p">(</span><span class="n">coordinates</span><span class="o">.</span><span class="n">LON</span><span class="p">,</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">LAT</span><span class="p">),</span>
-                <span class="n">crs</span><span class="o">=</span><span class="s2">&quot;EPSG:4326&quot;</span><span class="p">,</span>  <span class="c1"># Directly set CRS during creation</span>
+                <span class="n">crs</span><span class="o">=</span><span class="s2">"EPSG:4326"</span><span class="p">,</span>  <span class="c1"># Directly set CRS during creation</span>
             <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">gdf</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">to_crs</span><span class="p">(</span><span class="n">epsg</span><span class="o">=</span><span class="mi">4326</span><span class="p">)</span>  <span class="c1"># Ensure WGS84</span>
@@ -1398,42 +1398,42 @@ BufferCoordinates        </code>
         <span class="n">centers</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">ids</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">gdf</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
-            <span class="n">point</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;geometry&quot;</span><span class="p">]</span>
+            <span class="n">point</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"geometry"</span><span class="p">]</span>
             <span class="n">center</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_obfuscated_point</span><span class="p">(</span><span class="n">point</span><span class="p">,</span> <span class="n">radius_feet</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="n">gdf</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span>
             <span class="n">centers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">center</span><span class="p">)</span>
             <span class="n">ids</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="n">plot_id_col</span><span class="p">])</span>
         <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
             <span class="p">{</span>
                 <span class="n">plot_id_col</span><span class="p">:</span> <span class="n">ids</span><span class="p">,</span>
-                <span class="s2">&quot;lat&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">y</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">centers</span><span class="p">],</span>
-                <span class="s2">&quot;lon&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">x</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">centers</span><span class="p">],</span>
+                <span class="s2">"lat"</span><span class="p">:</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">y</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">centers</span><span class="p">],</span>
+                <span class="s2">"lon"</span><span class="p">:</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">x</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">centers</span><span class="p">],</span>
             <span class="p">}</span>
         <span class="p">)</span>
         <span class="c1"># point_df = pd.DataFrame(gdf_circles)</span>
         <span class="n">point_csv</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">()</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">output_file</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">output_file</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">point_csv</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;CSV saved to </span><span class="si">{</span><span class="n">output_file</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CSV saved to </span><span class="si">{</span><span class="n">output_file</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">point_csv</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">fetch_geojson</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">url</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Fetch GeoJSON data from a given URL.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            url (str): URL to fetch the GeoJSON data from.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
             <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>  <span class="c1"># Raises an exception for HTTP errors</span>
             <span class="n">geojson_data</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>  <span class="c1"># Parse the JSON response</span>
             <span class="k">return</span> <span class="n">geojson_data</span>
         <span class="k">except</span> <span class="n">requests</span><span class="o">.</span><span class="n">exceptions</span><span class="o">.</span><span class="n">HTTPError</span> <span class="k">as</span> <span class="n">http_err</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;HTTP error occurred: </span><span class="si">{</span><span class="n">http_err</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"HTTP error occurred: </span><span class="si">{</span><span class="n">http_err</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">except</span> <span class="n">requests</span><span class="o">.</span><span class="n">exceptions</span><span class="o">.</span><span class="n">ConnectionError</span> <span class="k">as</span> <span class="n">conn_err</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error connecting to the server: </span><span class="si">{</span><span class="n">conn_err</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error connecting to the server: </span><span class="si">{</span><span class="n">conn_err</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;An error occurred: </span><span class="si">{</span><span class="n">err</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"An error occurred: </span><span class="si">{</span><span class="n">err</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">None</span>
 </code></pre></div>
         </details>
@@ -1472,44 +1472,44 @@ Part 1 of buffered coordinates approach which creates circles around points.
         <details class="quote">
           <summary>Source code in <code>forestspot/buffer_coordinates.py</code></summary>
           <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Initializes the buffer_coordinates class and sets up the GUI components.</span>
 <span class="sd">    Part 1 of buffered coordinates approach which creates circles around points.</span>
 <span class="sd">    (Part 2 is in buffer_method.py)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># File Upload</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">file_upload</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">FileUpload</span><span class="p">(</span>
-        <span class="n">accept</span><span class="o">=</span><span class="s2">&quot;.csv, .txt&quot;</span><span class="p">,</span>  <span class="c1"># Accepted file extension e.g. &#39;.txt&#39;, &#39;.pdf&#39;, &#39;image/*&#39;, &#39;image/*,.pdf&#39;</span>
+        <span class="n">accept</span><span class="o">=</span><span class="s2">".csv, .txt"</span><span class="p">,</span>  <span class="c1"># Accepted file extension e.g. '.txt', '.pdf', 'image/*', 'image/*,.pdf'</span>
         <span class="n">multiple</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>  <span class="c1"># True to accept multiple files upload else False</span>
     <span class="p">)</span>
 
     <span class="c1"># Dropdown</span>
-    <span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://raw.githubusercontent.com/opengeos/geospatial-data-catalogs/master/gee_catalog.json&quot;</span>
+    <span class="n">url</span> <span class="o">=</span> <span class="s2">"https://raw.githubusercontent.com/opengeos/geospatial-data-catalogs/master/gee_catalog.json"</span>
     <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fetch_geojson</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
-    <span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="p">[</span><span class="s2">&quot;title&quot;</span><span class="p">]:</span> <span class="n">item</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">data</span> <span class="k">if</span> <span class="s2">&quot;title&quot;</span> <span class="ow">in</span> <span class="n">item</span><span class="p">}</span>
+    <span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]:</span> <span class="n">item</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">data</span> <span class="k">if</span> <span class="s2">"title"</span> <span class="ow">in</span> <span class="n">item</span><span class="p">}</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">dropdown</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">Dropdown</span><span class="p">(</span>
         <span class="n">options</span><span class="o">=</span><span class="n">data_dict</span><span class="p">,</span>  <span class="c1"># keys shown, values returned</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Dataset:&quot;</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Dataset:"</span><span class="p">,</span>
         <span class="n">disabled</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">dropdown</span><span class="o">.</span><span class="n">observe</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">on_dropdown_change</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="s2">&quot;value&quot;</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">dropdown</span><span class="o">.</span><span class="n">observe</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">on_dropdown_change</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="s2">"value"</span><span class="p">)</span>
 
     <span class="bp">self</span><span class="o">.</span><span class="n">buffer_radius</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">FloatText</span><span class="p">(</span>
         <span class="n">value</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Buffer radius (ft):&quot;</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Buffer radius (ft):"</span><span class="p">,</span>
         <span class="n">disabled</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-        <span class="n">display</span><span class="o">=</span><span class="s2">&quot;flex&quot;</span><span class="p">,</span>
-        <span class="n">flex_flow</span><span class="o">=</span><span class="s2">&quot;column&quot;</span><span class="p">,</span>
-        <span class="n">align_items</span><span class="o">=</span><span class="s2">&quot;stretch&quot;</span><span class="p">,</span>
-        <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;description_width&quot;</span><span class="p">:</span> <span class="s2">&quot;initial&quot;</span><span class="p">},</span>
+        <span class="n">display</span><span class="o">=</span><span class="s2">"flex"</span><span class="p">,</span>
+        <span class="n">flex_flow</span><span class="o">=</span><span class="s2">"column"</span><span class="p">,</span>
+        <span class="n">align_items</span><span class="o">=</span><span class="s2">"stretch"</span><span class="p">,</span>
+        <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"description_width"</span><span class="p">:</span> <span class="s2">"initial"</span><span class="p">},</span>
     <span class="p">)</span>
 
     <span class="bp">self</span><span class="o">.</span><span class="n">run_button</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Run Query&quot;</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Run Query"</span><span class="p">,</span>
         <span class="n">disabled</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-        <span class="n">button_style</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span>  <span class="c1"># &#39;success&#39;, &#39;info&#39;, &#39;warning&#39;, &#39;danger&#39; or &#39;&#39;</span>
-        <span class="n">tooltip</span><span class="o">=</span><span class="s2">&quot;Click me&quot;</span><span class="p">,</span>
-        <span class="n">icon</span><span class="o">=</span><span class="s2">&quot;rotate right&quot;</span><span class="p">,</span>  <span class="c1"># (FontAwesome names without the `fa-` prefix)</span>
+        <span class="n">button_style</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>  <span class="c1"># 'success', 'info', 'warning', 'danger' or ''</span>
+        <span class="n">tooltip</span><span class="o">=</span><span class="s2">"Click me"</span><span class="p">,</span>
+        <span class="n">icon</span><span class="o">=</span><span class="s2">"rotate right"</span><span class="p">,</span>  <span class="c1"># (FontAwesome names without the `fa-` prefix)</span>
     <span class="p">)</span>
 
     <span class="bp">self</span><span class="o">.</span><span class="n">output</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">Output</span><span class="p">()</span>
@@ -1534,7 +1534,7 @@ Part 1 of buffered coordinates approach which creates circles around points.
 
 
 <h3 id="forestspot.buffer_coordinates.BufferCoordinates.create_obfuscated_point" class="doc doc-heading">
-<code class="highlight language-python"><span class="n">create_obfuscated_point</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">point</span><span class="p">,</span> <span class="n">radius_feet</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="s1">&#39;EPSG:4326&#39;</span><span class="p">)</span></code>
+<code class="highlight language-python"><span class="n">create_obfuscated_point</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">point</span><span class="p">,</span> <span class="n">radius_feet</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="s1">'EPSG:4326'</span><span class="p">)</span></code>
 
 
 <a href="#forestspot.buffer_coordinates.BufferCoordinates.create_obfuscated_point" class="headerlink" title="Permanent link">&para;</a></h3>
@@ -1546,11 +1546,11 @@ where the provided point is randomly located inside the circle (not at the cente
 
         <details class="quote">
           <summary>Source code in <code>forestspot/buffer_coordinates.py</code></summary>
-          <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_obfuscated_point</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">point</span><span class="p">,</span> <span class="n">radius_feet</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="s2">&quot;EPSG:4326&quot;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+          <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_obfuscated_point</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">point</span><span class="p">,</span> <span class="n">radius_feet</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="s2">"EPSG:4326"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Create a circle polygon (as a shapely geometry) with the given radius in feet,</span>
 <span class="sd">    where the provided point is randomly located inside the circle (not at the center).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Convert radius from feet to meters</span>
     <span class="n">radius_m</span> <span class="o">=</span> <span class="n">radius_feet</span> <span class="o">*</span> <span class="mf">0.3048</span>
 
@@ -1560,7 +1560,7 @@ where the provided point is randomly located inside the circle (not at the cente
     <span class="n">transformer_to_latlon</span> <span class="o">=</span> <span class="n">Transformer</span><span class="o">.</span><span class="n">from_crs</span><span class="p">(</span><span class="n">utm_crs</span><span class="p">,</span> <span class="n">crs</span><span class="p">,</span> <span class="n">always_xy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">transformer_to_utm</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">point</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
 
-    <span class="c1"># Randomize the point&#39;s location within the circle</span>
+    <span class="c1"># Randomize the point's location within the circle</span>
     <span class="n">angle</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
     <span class="n">distance</span> <span class="o">=</span> <span class="p">(</span>
         <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span> <span class="o">*</span> <span class="n">radius_m</span>
@@ -1622,23 +1622,23 @@ where the provided point is randomly located inside the circle (not at the cente
         <details class="quote">
           <summary>Source code in <code>forestspot/buffer_coordinates.py</code></summary>
           <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">fetch_geojson</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">url</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Fetch GeoJSON data from a given URL.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        url (str): URL to fetch the GeoJSON data from.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
         <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>  <span class="c1"># Raises an exception for HTTP errors</span>
         <span class="n">geojson_data</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>  <span class="c1"># Parse the JSON response</span>
         <span class="k">return</span> <span class="n">geojson_data</span>
     <span class="k">except</span> <span class="n">requests</span><span class="o">.</span><span class="n">exceptions</span><span class="o">.</span><span class="n">HTTPError</span> <span class="k">as</span> <span class="n">http_err</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;HTTP error occurred: </span><span class="si">{</span><span class="n">http_err</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"HTTP error occurred: </span><span class="si">{</span><span class="n">http_err</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">except</span> <span class="n">requests</span><span class="o">.</span><span class="n">exceptions</span><span class="o">.</span><span class="n">ConnectionError</span> <span class="k">as</span> <span class="n">conn_err</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error connecting to the server: </span><span class="si">{</span><span class="n">conn_err</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error connecting to the server: </span><span class="si">{</span><span class="n">conn_err</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;An error occurred: </span><span class="si">{</span><span class="n">err</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"An error occurred: </span><span class="si">{</span><span class="n">err</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">return</span> <span class="kc">None</span>
 </code></pre></div>
         </details>
@@ -1702,7 +1702,7 @@ where the provided point is randomly located inside the circle (not at the cente
         <details class="quote">
           <summary>Source code in <code>forestspot/buffer_coordinates.py</code></summary>
           <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">obfuscate_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">radius_feet</span><span class="p">,</span> <span class="n">plot_id_col</span><span class="p">,</span> <span class="n">output_file</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Obfuscate points within a radius and save as csv.</span>
 
 <span class="sd">    Args:</span>
@@ -1710,20 +1710,20 @@ where the provided point is randomly located inside the circle (not at the cente
 <span class="sd">        radius_feet (float): Radius of the circle in feet.</span>
 <span class="sd">        plot_id_col (str): Column name for plot IDs.</span>
 <span class="sd">        output_file (str): Path to save the output GeoJSON file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
         <span class="n">coordinates</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
         <span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">(</span>
             <span class="n">coordinates</span><span class="p">,</span>
             <span class="n">geometry</span><span class="o">=</span><span class="n">gpd</span><span class="o">.</span><span class="n">points_from_xy</span><span class="p">(</span><span class="n">coordinates</span><span class="o">.</span><span class="n">LON</span><span class="p">,</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">LAT</span><span class="p">),</span>
-            <span class="n">crs</span><span class="o">=</span><span class="s2">&quot;EPSG:4326&quot;</span><span class="p">,</span>  <span class="c1"># Directly set CRS during creation</span>
+            <span class="n">crs</span><span class="o">=</span><span class="s2">"EPSG:4326"</span><span class="p">,</span>  <span class="c1"># Directly set CRS during creation</span>
         <span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
         <span class="n">coordinates</span> <span class="o">=</span> <span class="n">data</span>
         <span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">(</span>
             <span class="n">coordinates</span><span class="p">,</span>
             <span class="n">geometry</span><span class="o">=</span><span class="n">gpd</span><span class="o">.</span><span class="n">points_from_xy</span><span class="p">(</span><span class="n">coordinates</span><span class="o">.</span><span class="n">LON</span><span class="p">,</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">LAT</span><span class="p">),</span>
-            <span class="n">crs</span><span class="o">=</span><span class="s2">&quot;EPSG:4326&quot;</span><span class="p">,</span>  <span class="c1"># Directly set CRS during creation</span>
+            <span class="n">crs</span><span class="o">=</span><span class="s2">"EPSG:4326"</span><span class="p">,</span>  <span class="c1"># Directly set CRS during creation</span>
         <span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">gdf</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">to_crs</span><span class="p">(</span><span class="n">epsg</span><span class="o">=</span><span class="mi">4326</span><span class="p">)</span>  <span class="c1"># Ensure WGS84</span>
@@ -1731,22 +1731,22 @@ where the provided point is randomly located inside the circle (not at the cente
     <span class="n">centers</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">ids</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">gdf</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
-        <span class="n">point</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;geometry&quot;</span><span class="p">]</span>
+        <span class="n">point</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"geometry"</span><span class="p">]</span>
         <span class="n">center</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_obfuscated_point</span><span class="p">(</span><span class="n">point</span><span class="p">,</span> <span class="n">radius_feet</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="n">gdf</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span>
         <span class="n">centers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">center</span><span class="p">)</span>
         <span class="n">ids</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="n">plot_id_col</span><span class="p">])</span>
     <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
         <span class="p">{</span>
             <span class="n">plot_id_col</span><span class="p">:</span> <span class="n">ids</span><span class="p">,</span>
-            <span class="s2">&quot;lat&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">y</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">centers</span><span class="p">],</span>
-            <span class="s2">&quot;lon&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">x</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">centers</span><span class="p">],</span>
+            <span class="s2">"lat"</span><span class="p">:</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">y</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">centers</span><span class="p">],</span>
+            <span class="s2">"lon"</span><span class="p">:</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">x</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">centers</span><span class="p">],</span>
         <span class="p">}</span>
     <span class="p">)</span>
     <span class="c1"># point_df = pd.DataFrame(gdf_circles)</span>
     <span class="n">point_csv</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">()</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">output_file</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">output_file</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
         <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">point_csv</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;CSV saved to </span><span class="si">{</span><span class="n">output_file</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CSV saved to </span><span class="si">{</span><span class="n">output_file</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">point_csv</span>
 </code></pre></div>
         </details>
@@ -1773,12 +1773,12 @@ where the provided point is randomly located inside the circle (not at the cente
         <details class="quote">
           <summary>Source code in <code>forestspot/buffer_coordinates.py</code></summary>
           <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">on_button_clicked</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Callback function to handle button click events.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Callback function to handle button click events."""</span>
     <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">clear_output</span><span class="p">()</span>
         <span class="nb">print</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;CSV file will be saved to Downloads folder under this name:</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">buffer_radius</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">ft.csv&quot;</span>
+            <span class="sa">f</span><span class="s2">"CSV file will be saved to Downloads folder under this name:</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">buffer_radius</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">ft.csv"</span>
         <span class="p">)</span>
 
         <span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
@@ -1786,20 +1786,20 @@ where the provided point is randomly located inside the circle (not at the cente
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_upload</span><span class="o">.</span><span class="n">value</span><span class="p">:</span>
             <span class="c1"># For the first file (if multiple=False)</span>
             <span class="n">file_info</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_upload</span><span class="o">.</span><span class="n">value</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-            <span class="n">content_bytes</span> <span class="o">=</span> <span class="n">file_info</span><span class="p">[</span><span class="s2">&quot;content&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">tobytes</span><span class="p">()</span>  <span class="c1"># file content as bytes</span>
+            <span class="n">content_bytes</span> <span class="o">=</span> <span class="n">file_info</span><span class="p">[</span><span class="s2">"content"</span><span class="p">]</span><span class="o">.</span><span class="n">tobytes</span><span class="p">()</span>  <span class="c1"># file content as bytes</span>
             <span class="n">points</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">(</span><span class="n">content_bytes</span><span class="p">))</span>
-            <span class="n">lat_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;lat&quot;</span><span class="p">,</span> <span class="s2">&quot;latitude&quot;</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">,</span> <span class="s2">&quot;LAT&quot;</span><span class="p">,</span> <span class="s2">&quot;Latitude&quot;</span><span class="p">,</span> <span class="s2">&quot;Lat&quot;</span><span class="p">,</span> <span class="s2">&quot;Y&quot;</span><span class="p">]</span>
+            <span class="n">lat_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"lat"</span><span class="p">,</span> <span class="s2">"latitude"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"LAT"</span><span class="p">,</span> <span class="s2">"Latitude"</span><span class="p">,</span> <span class="s2">"Lat"</span><span class="p">,</span> <span class="s2">"Y"</span><span class="p">]</span>
             <span class="n">lon_cols</span> <span class="o">=</span> <span class="p">[</span>
-                <span class="s2">&quot;lon&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;long&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;longitude&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;x&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;LON&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;Longitude&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;Long&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;X&quot;</span><span class="p">,</span>
+                <span class="s2">"lon"</span><span class="p">,</span>
+                <span class="s2">"long"</span><span class="p">,</span>
+                <span class="s2">"longitude"</span><span class="p">,</span>
+                <span class="s2">"x"</span><span class="p">,</span>
+                <span class="s2">"LON"</span><span class="p">,</span>
+                <span class="s2">"Longitude"</span><span class="p">,</span>
+                <span class="s2">"Long"</span><span class="p">,</span>
+                <span class="s2">"X"</span><span class="p">,</span>
             <span class="p">]</span>
-            <span class="n">id_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">,</span> <span class="s2">&quot;ID&quot;</span><span class="p">,</span> <span class="s2">&quot;plot_ID&quot;</span><span class="p">,</span> <span class="s2">&quot;plot_id&quot;</span><span class="p">,</span> <span class="s2">&quot;plotID&quot;</span><span class="p">,</span> <span class="s2">&quot;plotId&quot;</span><span class="p">]</span>
+            <span class="n">id_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"ID"</span><span class="p">,</span> <span class="s2">"plot_ID"</span><span class="p">,</span> <span class="s2">"plot_id"</span><span class="p">,</span> <span class="s2">"plotID"</span><span class="p">,</span> <span class="s2">"plotId"</span><span class="p">]</span>
 
             <span class="k">def</span><span class="w"> </span><span class="nf">find_column</span><span class="p">(</span><span class="n">possible_names</span><span class="p">,</span> <span class="n">columns</span><span class="p">):</span>
                 <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">possible_names</span><span class="p">:</span>
@@ -1810,30 +1810,30 @@ where the provided point is randomly located inside the circle (not at the cente
                 <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">possible_names</span><span class="p">:</span>
                     <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">lower_columns</span><span class="p">:</span>
                         <span class="k">return</span> <span class="n">lower_columns</span><span class="p">[</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;No matching column found for </span><span class="si">{</span><span class="n">possible_names</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No matching column found for </span><span class="si">{</span><span class="n">possible_names</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
             <span class="n">lat_col</span> <span class="o">=</span> <span class="n">find_column</span><span class="p">(</span><span class="n">lat_cols</span><span class="p">,</span> <span class="n">points</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
             <span class="n">lon_col</span> <span class="o">=</span> <span class="n">find_column</span><span class="p">(</span><span class="n">lon_cols</span><span class="p">,</span> <span class="n">points</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
             <span class="n">id_col</span> <span class="o">=</span> <span class="n">find_column</span><span class="p">(</span><span class="n">id_cols</span><span class="p">,</span> <span class="n">points</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
             <span class="n">points</span> <span class="o">=</span> <span class="n">points</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
-                <span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="n">lat_col</span><span class="p">:</span> <span class="s2">&quot;LAT&quot;</span><span class="p">,</span> <span class="n">lon_col</span><span class="p">:</span> <span class="s2">&quot;LON&quot;</span><span class="p">,</span> <span class="n">id_col</span><span class="p">:</span> <span class="s2">&quot;plot_ID&quot;</span><span class="p">}</span>
+                <span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="n">lat_col</span><span class="p">:</span> <span class="s2">"LAT"</span><span class="p">,</span> <span class="n">lon_col</span><span class="p">:</span> <span class="s2">"LON"</span><span class="p">,</span> <span class="n">id_col</span><span class="p">:</span> <span class="s2">"plot_ID"</span><span class="p">}</span>
             <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Please upload a CSV file.&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Please upload a CSV file."</span><span class="p">)</span>
 
         <span class="n">radius_ft</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">buffer_radius</span><span class="o">.</span><span class="n">value</span>
 
-        <span class="n">out_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="s2">&quot;~&quot;</span><span class="p">),</span> <span class="s2">&quot;Downloads&quot;</span><span class="p">)</span>
-        <span class="n">output_file</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">radius_ft</span><span class="si">}</span><span class="s2">ft.csv&quot;</span>
+        <span class="n">out_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="s2">"~"</span><span class="p">),</span> <span class="s2">"Downloads"</span><span class="p">)</span>
+        <span class="n">output_file</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">radius_ft</span><span class="si">}</span><span class="s2">ft.csv"</span>
         <span class="n">out_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">out_dir</span><span class="p">,</span> <span class="n">output_file</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">obfuscate_points</span><span class="p">(</span>
             <span class="n">data</span><span class="o">=</span><span class="n">points</span><span class="p">,</span>
             <span class="n">radius_feet</span><span class="o">=</span><span class="n">radius_ft</span><span class="p">,</span>
-            <span class="n">plot_id_col</span><span class="o">=</span><span class="s2">&quot;plot_ID&quot;</span><span class="p">,</span>
+            <span class="n">plot_id_col</span><span class="o">=</span><span class="s2">"plot_ID"</span><span class="p">,</span>
             <span class="n">output_file</span><span class="o">=</span><span class="n">out_path</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Buffered coordinates saved to </span><span class="si">{</span><span class="n">out_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Buffered coordinates saved to </span><span class="si">{</span><span class="n">out_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
         </details>
     </div>
@@ -1859,19 +1859,19 @@ where the provided point is randomly located inside the circle (not at the cente
         <details class="quote">
           <summary>Source code in <code>forestspot/buffer_coordinates.py</code></summary>
           <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">on_dropdown_change</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">change</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Callback function to handle dropdown value changes.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">change</span><span class="p">[</span><span class="s2">&quot;new&quot;</span><span class="p">]:</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">change</span><span class="p">[</span><span class="s2">"new"</span><span class="p">]:</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">clear_output</span><span class="p">()</span>
-            <span class="n">catalog</span> <span class="o">=</span> <span class="s2">&quot;https://raw.githubusercontent.com/opengeos/geospatial-data-catalogs/master/gee_catalog.json&quot;</span>
+            <span class="n">catalog</span> <span class="o">=</span> <span class="s2">"https://raw.githubusercontent.com/opengeos/geospatial-data-catalogs/master/gee_catalog.json"</span>
             <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fetch_geojson</span><span class="p">(</span><span class="n">catalog</span><span class="p">)</span>
-            <span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]:</span> <span class="n">item</span><span class="p">[</span><span class="s2">&quot;url&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">data</span> <span class="k">if</span> <span class="s2">&quot;id&quot;</span> <span class="ow">in</span> <span class="n">item</span><span class="p">}</span>
-            <span class="n">change_value</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">change</span><span class="p">[</span><span class="s2">&quot;new&quot;</span><span class="p">])</span>
+            <span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]:</span> <span class="n">item</span><span class="p">[</span><span class="s2">"url"</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">data</span> <span class="k">if</span> <span class="s2">"id"</span> <span class="ow">in</span> <span class="n">item</span><span class="p">}</span>
+            <span class="n">change_value</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">change</span><span class="p">[</span><span class="s2">"new"</span><span class="p">])</span>
             <span class="n">url</span> <span class="o">=</span> <span class="n">data_dict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">change_value</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Selected dataset: </span><span class="si">{</span><span class="n">change</span><span class="p">[</span><span class="s1">&#39;new&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;URL: </span><span class="si">{</span><span class="n">url</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Selected dataset: </span><span class="si">{</span><span class="n">change</span><span class="p">[</span><span class="s1">'new'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"URL: </span><span class="si">{</span><span class="n">url</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
         </details>
     </div>
